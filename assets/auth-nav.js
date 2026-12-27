@@ -10,14 +10,25 @@
 
   fetch(`${API}/auth/me`, {
     method: 'GET',
-    headers: { Authorization: `Bearer ${token}` }
+    cache: 'no-store',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Cache-Control': 'no-cache',
+      'Pragma': 'no-cache'
+    }
   })
   .then(async response => {
     const data = await response.json();
-    if (!response.ok || !data.success || !data.user) throw new Error('Sesión no válida');
+    if (response.status === 401 || response.status === 403) {
+      sessionStorage.removeItem('hrl_session');
+      showLogin();
+      return null;
+    }
+    if (!response.ok || !data.success || !data.user) throw new Error('No se pudo verificar la sesión');
     return data.user;
   })
   .then(user => {
+    if (!user) return;
     const name = user.driver_name || user.username || 'PILOTO HRL';
     const link = document.createElement('a');
     link.className = 'account-link';
@@ -45,7 +56,7 @@
     slot.replaceChildren(link);
   })
   .catch(() => {
-    sessionStorage.removeItem('hrl_session');
-    showLogin();
+    // Un error temporal de red no debe cerrar la sesión del usuario.
+    slot.innerHTML = '<a class="login-link" href="dashboard.html">MI CUENTA</a>';
   });
 })();

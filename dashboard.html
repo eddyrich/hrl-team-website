@@ -73,7 +73,7 @@
   const showState=(title,description,redirect)=>{state.querySelector('h1').innerHTML=title;message.textContent=description;if(redirect)setTimeout(()=>window.location.replace(redirect),1600);};
   document.getElementById('logout').addEventListener('click',event=>{event.preventDefault();sessionStorage.removeItem('hrl_session');window.location.replace('login.html');});
   if(!token){showState('ACCESS<br>REQUIRED.','Inicia sesión con Discord para entrar a tu Dashboard.','login.html');return;}
-  fetch(`${API}/auth/me`,{headers:{Authorization:`Bearer ${token}`}})
+  fetch(`${API}/auth/me`,{method:'GET',cache:'no-store',headers:{Authorization:`Bearer ${token}`,'Cache-Control':'no-cache','Pragma':'no-cache'}})
     .then(async response=>{const data=await response.json();if(!response.ok||!data.success||!data.user)throw new Error('SESSION_INVALID');return data.user;})
     .then(user=>{
       const name=user.driver_name||user.username||'PILOTO HRL';
