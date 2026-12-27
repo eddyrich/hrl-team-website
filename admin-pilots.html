@@ -26,22 +26,22 @@
   </aside>
   <section class="admin-main" id="pilot-content" hidden>
     <div class="admin-topline"><div><div class="kicker">HRL TEAM / MANAGEMENT</div><h1 class="admin-title">PILOT<br><span>MANAGEMENT.</span></h1><p class="lead">Administra perfiles, categorías y participación de los pilotos.</p></div><div class="admin-user-chip"><div class="admin-user-avatar" id="admin-avatar">HRL</div><div><b id="admin-user-name">ADMINISTRATOR</b><small>HRL ADMINISTRATOR</small></div></div></div>
-    <div class="admin-section-heading"><div><div class="kicker">ROSTER / 01</div><h2>DRIVER DIRECTORY.</h2></div><span class="admin-date-label">DATABASE <b id="database-status">NOT CONNECTED</b></span></div>
+    <div class="admin-section-heading"><div><div class="kicker">ROSTER / 01</div><h2>DRIVER DIRECTORY.</h2></div><span class="admin-date-label">DATABASE <b id="database-status">CONNECTING</b></span></div>
     <div class="admin-stat-grid">
-      <article class="admin-stat-card"><span class="admin-stat-icon">♙</span><small>REGISTERED USERS</small><strong>—</strong><em>Awaiting secure API endpoint</em></article>
-      <article class="admin-stat-card"><span class="admin-stat-icon">◆</span><small>HRL DRIVERS</small><strong>—</strong><em>Awaiting secure API endpoint</em></article>
-      <article class="admin-stat-card"><span class="admin-stat-icon">◇</span><small>EXTERNAL DRIVERS</small><strong>—</strong><em>Awaiting secure API endpoint</em></article>
+      <article class="admin-stat-card"><span class="admin-stat-icon">♙</span><small>REGISTERED USERS</small><strong id="stat-users">—</strong><em>Registered accounts</em></article>
+      <article class="admin-stat-card"><span class="admin-stat-icon">◆</span><small>HRL DRIVERS</small><strong id="stat-hrl">—</strong><em>HRL roster members</em></article>
+      <article class="admin-stat-card"><span class="admin-stat-icon">◇</span><small>EXTERNAL DRIVERS</small><strong id="stat-external">—</strong><em>External roster members</em></article>
       <article class="admin-stat-card"><span class="admin-stat-icon">◎</span><small>ROSTER CATEGORIES</small><strong>03</strong><em>Academia · Apex · Redline</em></article>
     </div>
     <section class="admin-panel pilot-directory-panel">
       <div class="admin-panel-head"><div><div class="kicker">PILOT DATABASE / 02</div><h3>ALL REGISTERED PILOTS.</h3></div><span class="admin-panel-mark">HRL / ROSTER</span></div>
       <div class="pilot-toolbar">
-        <label class="pilot-search"><span>⌕</span><input id="pilot-search" type="search" placeholder="Search pilot name or Discord username..." disabled></label>
-        <select id="pilot-team-filter" disabled><option value="">ALL MEMBERS</option><option>HRL</option><option>EXTERNAL</option></select>
-        <select id="pilot-level-filter" disabled><option value="">ALL CATEGORIES</option><option>ACADEMIA</option><option>APEX</option><option>REDLINE</option></select>
+        <label class="pilot-search"><span>⌕</span><input id="pilot-search" type="search" placeholder="Search pilot name or Discord username..."></label>
+        <select id="pilot-team-filter"><option value="">ALL MEMBERS</option><option>HRL</option><option>EXTERNAL</option></select>
+        <select id="pilot-level-filter"><option value="">ALL CATEGORIES</option><option>ACADEMIA</option><option>APEX</option><option>REDLINE</option></select>
         <button class="admin-action-button" type="button" disabled>+ ADD PILOT</button>
       </div>
-      <div class="pilot-table-wrap"><table class="pilot-table"><thead><tr><th>PILOT</th><th>TEAM STATUS</th><th>CATEGORY</th><th>ACCOUNT</th><th>VISIBILITY</th><th>ACTIONS</th></tr></thead><tbody><tr><td colspan="6"><div class="pilot-empty"><span>♙</span><b>PILOT DATABASE NOT CONNECTED.</b><p>La interfaz está preparada. Conectaremos el listado a D1 mediante una ruta protegida del Worker antes de mostrar o modificar registros.</p></div></td></tr></tbody></table></div>
+      <div class="pilot-table-wrap"><table class="pilot-table"><thead><tr><th>PILOT</th><th>TEAM STATUS</th><th>CATEGORY</th><th>ACCOUNT</th><th>VISIBILITY</th><th>ACTIONS</th></tr></thead><tbody id="pilot-table-body"><tr><td colspan="6"><div class="pilot-empty"><span>♙</span><b>LOADING PILOT DATABASE.</b><p>Consultando los registros protegidos de HRL.</p></div></td></tr></tbody></table></div>
       <div class="pilot-table-foot"><span>ROSTER DATA WILL LOAD FROM HRL DATABASE</span><span>SECURE ADMIN ACCESS</span></div>
     </section>
     <div class="admin-security-note pilot-security"><b>SECURITY FIRST</b><p>El listado, la búsqueda y cualquier cambio de categoría o estado se habilitarán únicamente cuando el Worker valide los permisos de administrador. Esta versión no modifica datos.</p></div>
@@ -56,18 +56,74 @@
   const state=document.getElementById('pilot-access-state');
   const content=document.getElementById('pilot-content');
   const message=document.getElementById('pilot-access-message');
-  const show=(title,description,redirect)=>{state.querySelector('h1').innerHTML=title;message.textContent=description;if(redirect)setTimeout(()=>location.replace(redirect),1700);};
+  const tbody=document.getElementById('pilot-table-body');
+  const dbStatus=document.getElementById('database-status');
+  const search=document.getElementById('pilot-search');
+  const teamFilter=document.getElementById('pilot-team-filter');
+  const levelFilter=document.getElementById('pilot-level-filter');
+  let pilots=[];
+  const show=(title,description,redirect)=>{
+    state.querySelector('h1').innerHTML=title;
+    message.textContent=description;
+    if(redirect)setTimeout(()=>location.replace(redirect),1700);
+  };
+  const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const nice=value=>value?String(value).toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):'—';
+  const render=()=>{
+    const q=search.value.trim().toLowerCase();
+    const team=teamFilter.value.toUpperCase();
+    const level=levelFilter.value.toUpperCase();
+    const rows=pilots.filter(p=>{
+      const name=(p.driver_name||p.username||'').toLowerCase();
+      const username=(p.username||'').toLowerCase();
+      const matchesText=!q||name.includes(q)||username.includes(q);
+      const matchesTeam=!team||(p.team_status||'').toUpperCase()===team;
+      const matchesLevel=!level||(p.pilot_level||'').toUpperCase()===level;
+      return matchesText&&matchesTeam&&matchesLevel;
+    });
+    if(!rows.length){tbody.innerHTML='<tr><td colspan="6"><div class="pilot-empty"><span>♙</span><b>NO PILOTS FOUND.</b><p>No hay registros que coincidan con los filtros seleccionados.</p></div></td></tr>';return;}
+    tbody.innerHTML=rows.map(p=>{
+      const name=escapeHTML(p.driver_name||p.username||'Unnamed pilot');
+      const username=escapeHTML(p.username||'');
+      const avatar=p.photo_url||p.avatar_url;
+      const img=avatar?`<img src="${escapeHTML(avatar)}" alt="" loading="lazy">`:'';
+      const teamStatus=(p.team_status||'EXTERNAL').toUpperCase();
+      const category=(p.pilot_level||'ACADEMIA').toUpperCase();
+      const account=(p.user_status||'active').toUpperCase();
+      const visibility=Number(p.is_public)===1?'PUBLIC':'PRIVATE';
+      return `<tr><td><div class="pilot-person">${img}<span><b>${name}</b><small>${username}</small></span></div></td><td>${escapeHTML(nice(teamStatus))}</td><td>${escapeHTML(nice(category))}</td><td>${escapeHTML(nice(account))}</td><td>${escapeHTML(nice(visibility))}</td><td><span class="pilot-readonly-label">VIEW ONLY</span></td></tr>`;
+    }).join('');
+  };
   document.getElementById('logout').addEventListener('click',e=>{e.preventDefault();sessionStorage.removeItem('hrl_session');location.replace('login.html');});
   if(!token){show('ACCESS<br>REQUIRED.','Inicia sesión con Discord para continuar.','login.html');return;}
   fetch(`${API}/auth/me`,{method:'GET',cache:'no-store',headers:{Authorization:`Bearer ${token}`,'Cache-Control':'no-cache','Pragma':'no-cache'}})
     .then(async r=>{const d=await r.json();if(!r.ok||!d.success||!d.user)throw new Error('SESSION_INVALID');return d.user;})
-    .then(user=>{
+    .then(async user=>{
       if(!(user.is_admin===1||user.is_admin===true||user.is_admin==='1')){show('ACCESS<br>DENIED.','Tu cuenta no tiene permisos de administrador.','dashboard.html');return;}
       document.getElementById('admin-user-name').textContent=user.driver_name||user.username||'ADMINISTRATOR';
       if(user.avatar_url){const el=document.getElementById('admin-avatar');el.textContent='';const img=document.createElement('img');img.src=user.avatar_url;img.alt='Discord avatar';el.appendChild(img);}
       state.hidden=true;content.hidden=false;
+      dbStatus.textContent='CONNECTING';
+      try{
+        const response=await fetch(`${API}/admin/pilots`,{method:'GET',cache:'no-store',headers:{Authorization:`Bearer ${token}`,'Cache-Control':'no-cache','Pragma':'no-cache'}});
+        const data=await response.json();
+        if(!response.ok||!data.success||!Array.isArray(data.pilots))throw new Error(data.error||`HTTP ${response.status}`);
+        pilots=data.pilots;
+        document.getElementById('stat-users').textContent=data.total??pilots.length;
+        document.getElementById('stat-hrl').textContent=pilots.filter(p=>(p.team_status||'').toUpperCase()==='HRL').length;
+        document.getElementById('stat-external').textContent=pilots.filter(p=>(p.team_status||'').toUpperCase()==='EXTERNAL').length;
+        dbStatus.textContent='CONNECTED';
+        search.disabled=false;teamFilter.disabled=false;levelFilter.disabled=false;
+        render();
+      }catch(error){
+        dbStatus.textContent='ERROR';
+        tbody.innerHTML=`<tr><td colspan="6"><div class="pilot-empty"><span>!</span><b>COULD NOT LOAD PILOT DATABASE.</b><p>${escapeHTML(error.message||'Error de conexión con el Worker.')}</p></div></td></tr>`;
+      }
     })
     .catch(()=>show('SESSION<br>ERROR.','No se pudo validar tu sesión. Vuelve a intentarlo.','login.html'));
+  search.addEventListener('input',render);
+  teamFilter.addEventListener('change',render);
+  levelFilter.addEventListener('change',render);
 })();
 </script>
 </body></html>
