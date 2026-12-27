@@ -75,3 +75,22 @@
 
 /* Driver dashboard uses the same Control Center visual system */
 .driver-admin-style .driver-profile-row{display:flex;align-items:center;gap:14px;margin:20px 0}.driver-admin-style .driver-large-avatar{width:58px;height:58px;flex:0 0 58px}.driver-admin-style .driver-profile-row b,.driver-admin-style .driver-profile-row small{display:block}.driver-admin-style .driver-profile-row b{font-size:13px;letter-spacing:.5px}.driver-admin-style .driver-profile-row small{font-size:9px;color:var(--muted);margin-top:5px}.driver-admin-style .driver-profile-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:16px}.driver-admin-style .driver-profile-details small,.driver-admin-style .driver-profile-details b{display:block}.driver-admin-style .driver-profile-details small{font-size:8px;letter-spacing:1px;color:var(--muted);margin-bottom:7px}.driver-admin-style .driver-profile-details b{font-size:10px;color:#eee}.driver-admin-style .driver-quick-panel{margin-top:14px}.driver-admin-style .driver-resource-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.driver-admin-style .admin-access-state{min-height:65vh}.driver-admin-style .admin-user-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}@media(max-width:900px){.driver-admin-style .driver-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.driver-admin-style .driver-profile-details{grid-template-columns:1fr 1fr}.driver-admin-style .driver-resource-grid{grid-template-columns:1fr}.driver-admin-style .admin-topline{align-items:flex-start;gap:18px;flex-direction:column}.driver-admin-style .admin-user-chip{align-self:flex-start}}
+
+/* Pilot management module */
+.pilot-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 16px}
+.pilot-search{display:flex;align-items:center;gap:9px;flex:1;min-width:220px;padding:0 12px;height:42px;background:#0d0c11;border:1px solid var(--line);color:#c5a2e9}
+.pilot-search input{width:100%;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:10px}
+.pilot-toolbar select{height:42px;padding:0 12px;background:#0d0c11;border:1px solid var(--line);color:#aaa;font-size:9px;letter-spacing:1px}
+.admin-action-button{height:42px;padding:0 15px;background:#38264b;border:1px solid #76549a;color:#fff;font-size:9px;font-weight:800;letter-spacing:1px}
+.admin-action-button:disabled,.pilot-toolbar select:disabled,.pilot-search input:disabled{opacity:.48;cursor:not-allowed}
+.pilot-table-wrap{overflow-x:auto;border:1px solid var(--line)}
+.pilot-table{width:100%;border-collapse:collapse;min-width:760px}
+.pilot-table th{padding:13px 14px;text-align:left;background:#17131d;color:#bda5d5;font-size:8px;letter-spacing:1.3px;font-weight:800}
+.pilot-table td{padding:0;border-top:1px solid var(--line)}
+.pilot-empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.pilot-empty>span{display:block;font-size:30px;color:#9c75c2;margin-bottom:12px}
+.pilot-empty b{font-size:10px;letter-spacing:1.3px;color:#eee}
+.pilot-empty p{max-width:520px;margin:10px auto 0;font-size:10px;line-height:1.7}
+.pilot-table-foot{display:flex;justify-content:space-between;gap:10px;padding:12px 2px;color:#716b78;font-size:8px;letter-spacing:1px}
+.pilot-security{margin-top:16px}
+@media(max-width:700px){.pilot-toolbar{align-items:stretch}.pilot-search{flex-basis:100%}.pilot-toolbar select,.pilot-toolbar button{flex:1}.pilot-table-foot{flex-direction:column}}
