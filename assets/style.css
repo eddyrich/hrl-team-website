@@ -135,3 +135,10 @@
 .pilot-modal-cancel{background:transparent;border:1px solid #51475a;color:#ddd}.pilot-modal-save{background:#38264b;border:1px solid #76549a;color:#fff}.pilot-modal-save:disabled{opacity:.45;cursor:not-allowed}
 .pilot-edit-button{height:30px;padding:0 13px;background:#281d33;border:1px solid #76549a;color:#e8d8f7;font-size:9px;font-weight:900;letter-spacing:1px;cursor:pointer}.pilot-edit-button:hover{background:#49305f}
 @media(max-width:600px){.pilot-edit-modal{padding:19px}.pilot-form-grid,.pilot-protected-fields{grid-template-columns:1fr}.pilot-form-wide{grid-column:auto}.pilot-modal-actions{flex-wrap:wrap}.pilot-modal-actions>span{flex-basis:100%}.pilot-modal-head h2{font-size:30px}}
+
+/* Account status actions in pilot directory */
+.pilot-row-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pilot-status-button{height:30px;padding:0 10px;background:transparent;border:1px solid #62506f;color:#cdb8df;font-size:8px;font-weight:900;letter-spacing:.8px;cursor:pointer}
+.pilot-status-button:hover{background:#281d33;border-color:#9a75bb}
+.pilot-status-button.is-inactive{border-color:#6b5555;color:#e0baba}
+.pilot-status-button:disabled{opacity:.5;cursor:wait}

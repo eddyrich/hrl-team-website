@@ -137,10 +137,29 @@
       const category=(p.pilot_level||'ACADEMIA').toUpperCase();
       const account=(p.user_status||'active').toUpperCase();
       const visibility=Number(p.is_public)===1?'PUBLIC':'PRIVATE';
-      return `<tr><td><div class="pilot-person">${img}<span class="pilot-person-copy"><b>${name}</b>${showUsername?`<small>${escapeHTML(username)}</small>`:''}</span></div></td><td>${escapeHTML(nice(teamStatus))}</td><td>${escapeHTML(nice(category))}</td><td>${escapeHTML(nice(account))}</td><td>${escapeHTML(nice(visibility))}</td><td><button type="button" class="pilot-edit-button" data-edit-pilot="${escapeHTML(p.user_id)}">EDIT</button></td></tr>`;
+      return `<tr><td><div class="pilot-person">${img}<span class="pilot-person-copy"><b>${name}</b>${showUsername?`<small>${escapeHTML(username)}</small>`:''}</span></div></td><td>${escapeHTML(nice(teamStatus))}</td><td>${escapeHTML(nice(category))}</td><td>${escapeHTML(nice(account))}</td><td>${escapeHTML(nice(visibility))}</td><td><div class="pilot-row-actions"><button type="button" class="pilot-edit-button" data-edit-pilot="${escapeHTML(p.user_id)}">EDIT</button><button type="button" class="pilot-status-button ${account==='INACTIVE'?'is-inactive':''}" data-toggle-account="${escapeHTML(p.user_id)}" data-current-status="${account==='INACTIVE'?'inactive':'active'}">${account==='INACTIVE'?'ACTIVATE':'DEACTIVATE'}</button></div></td></tr>`;
     }).join('');
   };
-  tbody.addEventListener('click',e=>{
+  tbody.addEventListener('click',async e=>{
+    const statusButton=e.target.closest('[data-toggle-account]');
+    if(statusButton){
+      const userId=Number(statusButton.dataset.toggleAccount);
+      const current=statusButton.dataset.currentStatus;
+      const next=current==='active'?'inactive':'active';
+      const pilot=pilots.find(p=>Number(p.user_id)===userId);
+      const label=pilot?.username||pilot?.driver_name||'este usuario';
+      if(!confirm(`¿${next==='inactive'?'Desactivar':'Activar'} la cuenta de ${label}? ${next==='inactive'?'El usuario perderá el acceso al sitio.':'El usuario recuperará el acceso al sitio.'}`))return;
+      statusButton.disabled=true;statusButton.textContent='SAVING...';
+      try{
+        const response=await fetch(`${API}/admin/pilots/status`,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({user_id:userId,status:next})});
+        const data=await response.json();
+        if(!response.ok||!data.success)throw new Error(data.error||`HTTP ${response.status}`);
+        const index=pilots.findIndex(p=>Number(p.user_id)===userId);
+        if(index!==-1)pilots[index].user_status=next;
+        render();
+      }catch(error){alert(error.message||'No se pudo actualizar el estado de la cuenta.');statusButton.disabled=false;statusButton.textContent=current==='inactive'?'ACTIVATE':'DEACTIVATE';}
+      return;
+    }
     const button=e.target.closest('[data-edit-pilot]');
     if(!button)return;
     const pilot=pilots.find(p=>String(p.user_id)===button.dataset.editPilot);

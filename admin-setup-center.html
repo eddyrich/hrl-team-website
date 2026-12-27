@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090c">
+  <title>SETUP CENTER | HRL TEAM</title><link rel="stylesheet" href="assets/style.css">
+  <style>
+    .sc-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.sc-intro h1{font:800 clamp(38px,5vw,58px)/.95 'Barlow Condensed';margin:8px 0}.sc-intro h1 span{color:var(--purple2)}.sc-intro p{max-width:620px;color:var(--muted);font-size:12px;line-height:1.7}.sc-status{font-size:9px;letter-spacing:1.2px;color:#a99bb8;border:1px solid var(--line);padding:10px 12px;white-space:nowrap}.sc-status b{color:#c4a2ed}.sc-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 24px}.sc-card{position:relative;display:flex;flex-direction:column;min-height:205px;padding:20px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:.2s}.sc-card:hover{border-color:#79569d;background:#17121d;transform:translateY(-2px)}.sc-card .sc-number{font:700 11px 'Barlow Condensed';color:#9d7bc0;letter-spacing:1.5px}.sc-card .sc-icon{font-size:25px;color:#b38ae8;margin:15px 0 8px}.sc-card h2{font:700 25px 'Barlow Condensed';margin:0 0 5px}.sc-card p{font-size:10px;color:var(--muted);line-height:1.6;margin:0}.sc-card .sc-foot{margin-top:auto;padding-top:18px;font-size:9px;font-weight:800;letter-spacing:1px;color:#c4a2ed}.sc-builder{padding:22px;background:linear-gradient(135deg,#17121d,#100f14);border:1px solid #443451;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.sc-builder h2{font:700 28px 'Barlow Condensed';margin:5px 0}.sc-builder p{font-size:11px;color:var(--muted);line-height:1.7;max-width:680px;margin:0}.sc-builder .sc-builder-mark{font:800 11px 'Barlow Condensed';letter-spacing:2px;color:#c4a2ed;border:1px solid #5c4375;padding:15px}.sc-note{margin-top:18px;padding:14px 16px;border-left:2px solid var(--purple2);background:#131018;color:#aaa2b1;font-size:10px;line-height:1.7}.sc-note b{color:#e7d9f7}
+    @media(max-width:900px){.sc-flow{grid-template-columns:1fr}.sc-card{min-height:160px}.sc-builder{grid-template-columns:1fr}.sc-intro{align-items:start;flex-direction:column}}
+  </style>
+</head>
+<body class="inner admin-page">
+<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a><div class="admin-header-label"><span class="admin-live-dot"></span> SETUP CENTER</div><div class="navright"><a class="logout-link" href="admin.html">CONTROL CENTER</a><a class="logout-link" href="dashboard.html">MY DASHBOARD</a><a class="logout-link" href="#" id="logout">LOG OUT</a></div></div></header>
+<main class="admin-wrap">
+  <aside class="admin-sidebar"><div class="admin-side-heading">MANAGEMENT</div><a class="admin-nav-item" href="admin.html"><span>▦</span> Overview</a><a class="admin-nav-item" href="admin-pilots.html"><span>♙</span> Pilots</a><a class="admin-nav-item active" href="admin-setup-center.html"><span>⚙</span> Setup Center</a><div class="admin-side-heading admin-side-heading-spaced">SETUP CENTER</div><a class="admin-nav-item" href="#games"><span>◈</span> Games Catalog</a><a class="admin-nav-item" href="#tracks"><span>⌖</span> Tracks Catalog</a><a class="admin-nav-item" href="#cars"><span>▰</span> Cars Catalog</a><a class="admin-nav-item" href="#builder"><span>⚙</span> Setup Builder</a><div class="admin-sidebar-foot">HRL TEAM · ADMINISTRATION<br><span>BUILT TO COMPETE.</span></div></aside>
+  <section class="admin-main" id="sc-content" hidden>
+    <div class="sc-intro"><div><div class="kicker">HRL TEAM / DATABASE MANAGEMENT</div><h1>SETUP <span>CENTER.</span></h1><p>Administra los catálogos maestros y las combinaciones que alimentan los setups de HRL TEAM. Cada juego, pista y auto se registra una sola vez y se relaciona cuando corresponda.</p></div><div class="sc-status">DATABASE STRUCTURE <b>VERIFIED</b></div></div>
+    <div class="admin-section-heading"><div><div class="kicker">MASTER DATA / 01</div><h2>CATALOG MANAGEMENT.</h2></div><span class="admin-date-label">3 CATALOGS <b>AVAILABLE</b></span></div>
+    <div class="sc-flow">
+      <a class="sc-card" id="games" href="#games"><span class="sc-number">CATALOG / 01</span><span class="sc-icon">◈</span><h2>GAMES CATALOG.</h2><p>Registra y administra los videojuegos disponibles, su desarrollador, logo, portada y estado.</p><span class="sc-foot">OPEN GAMES CATALOG →</span></a>
+      <a class="sc-card" id="tracks" href="#tracks"><span class="sc-number">CATALOG / 02</span><span class="sc-icon">⌖</span><h2>TRACKS CATALOG.</h2><p>Mantén un catálogo único de circuitos. Una misma pista podrá relacionarse con varios juegos.</p><span class="sc-foot">OPEN TRACKS CATALOG →</span></a>
+      <a class="sc-card" id="cars" href="#cars"><span class="sc-number">CATALOG / 03</span><span class="sc-icon">▰</span><h2>CARS CATALOG.</h2><p>Administra los autos y fabricantes sin duplicarlos cuando estén disponibles en varios juegos.</p><span class="sc-foot">OPEN CARS CATALOG →</span></a>
+    </div>
+    <div class="sc-builder" id="builder"><div><div class="kicker">CONFIGURATION / 02</div><h2>SETUP BUILDER.</h2><p>Combina un juego, una pista y un auto para crear una configuración válida. Después podrás asociar varios setups a esa misma combinación, con título, clima, sesión, nivel y datos técnicos.</p></div><div class="sc-builder-mark">GAME<br>× TRACK<br>× CAR</div></div>
+    <div class="sc-note"><b>FASE ACTUAL · ESTRUCTURA VISUAL</b><br>Los tres catálogos ya existen en D1. Esta pantalla es el punto de entrada administrativo; en el siguiente paso conectaremos cada catálogo a la API para listar, crear, editar y activar/desactivar registros. No se ha modificado ninguna tabla ni dato de D1.</div>
+    <div class="admin-footer-note">HRL TEAM SETUP CENTER <span>·</span> MASTER CATALOGS <span>·</span> BUILT TO COMPETE.</div>
+  </section>
+  <section class="admin-access-state" id="sc-access"><div class="admin-access-mark">HRL</div><div class="kicker">SECURE ADMINISTRATION</div><h1>VERIFYING<br>ACCESS.</h1><p id="sc-access-message">Comprobando tu sesión y permisos de administrador...</p></section>
+</main>
+<script>
+(()=>{
+ const API='https://hrl-team-api.eduardoeddyyrich.workers.dev';const token=sessionStorage.getItem('hrl_session');const state=document.getElementById('sc-access');const content=document.getElementById('sc-content');const message=document.getElementById('sc-access-message');
+ const show=(title,description,redirect)=>{state.querySelector('h1').innerHTML=title;message.textContent=description;if(redirect)setTimeout(()=>location.replace(redirect),1700)};
+ document.getElementById('logout').addEventListener('click',e=>{e.preventDefault();sessionStorage.removeItem('hrl_session');location.replace('login.html')});
+ if(!token){show('ACCESS<br>REQUIRED.','Inicia sesión con Discord para continuar.','login.html');return;}
+ fetch(`${API}/auth/me`,{headers:{Authorization:`Bearer ${token}`,'Cache-Control':'no-cache','Pragma':'no-cache'}}).then(async r=>{const d=await r.json();if(!r.ok||!d.success||!d.user)throw new Error('SESSION_INVALID');return d.user}).then(user=>{if(!(user.is_admin===1||user.is_admin===true||user.is_admin==='1')){show('ACCESS<br>DENIED.','Tu cuenta no tiene permisos de administrador.','dashboard.html');return;}state.hidden=true;content.hidden=false;}).catch(()=>{show('SESSION<br>EXPIRED.','No se pudo validar tu sesión. Vuelve a iniciar sesión.','login.html')});
+})();
+</script>
+</body></html>
