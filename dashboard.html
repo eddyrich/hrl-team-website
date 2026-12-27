@@ -74,7 +74,18 @@
   document.getElementById('logout').addEventListener('click',event=>{event.preventDefault();sessionStorage.removeItem('hrl_session');window.location.replace('login.html');});
   if(!token){showState('ACCESS<br>REQUIRED.','Inicia sesión con Discord para entrar a tu Dashboard.','login.html');return;}
   fetch(`${API}/auth/me`,{method:'GET',cache:'no-store',headers:{Authorization:`Bearer ${token}`,'Cache-Control':'no-cache','Pragma':'no-cache'}})
-    .then(async response=>{const data=await response.json();if(!response.ok||!data.success||!data.user)throw new Error('SESSION_INVALID');return data.user;})
+    .then(async response=>{
+      let data;
+      try { data=await response.json(); } catch (_) { throw new Error(`RESPUESTA_NO_JSON (HTTP ${response.status})`); }
+      if(response.status===401||response.status===403){
+        sessionStorage.removeItem('hrl_session');
+        showState('SESSION<br>EXPIRED.',data.message||data.error||'El servidor rechazó la sesión. Inicia sesión nuevamente.','login.html');
+        throw new Error('AUTH_REJECTED');
+      }
+      if(!response.ok) throw new Error(`ERROR_DEL_SERVIDOR (HTTP ${response.status})`);
+      if(!data.success||!data.user) throw new Error(data.message||data.error||'RESPUESTA_SIN_USUARIO');
+      return data.user;
+    })
     .then(user=>{
       const name=user.driver_name||user.username||'PILOTO HRL';
       const level=(user.pilot_level||'academia').toUpperCase();
@@ -98,7 +109,11 @@
       }
       state.hidden=true;content.hidden=false;
     })
-    .catch(()=>{sessionStorage.removeItem('hrl_session');showState('SESSION<br>EXPIRED.','No se pudo validar tu sesión. Vuelve a iniciar sesión.','login.html');});
+    .catch(error=>{
+      if(error.message==='AUTH_REJECTED') return;
+      console.error('HRL dashboard auth error:',error);
+      showState('CONNECTION<br>ERROR.',`No se pudo validar la sesión: ${error.message||'error desconocido'}. Tu token se conservó; recarga para reintentar.`);
+    });
   document.querySelectorAll('[data-section]').forEach(link=>link.addEventListener('click',event=>{
     event.preventDefault();const section=link.dataset.section;
     document.querySelectorAll('[data-section]').forEach(item=>item.classList.toggle('active',item.dataset.section===section));
