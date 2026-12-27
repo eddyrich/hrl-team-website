@@ -84,14 +84,15 @@
     if(!rows.length){tbody.innerHTML='<tr><td colspan="6"><div class="pilot-empty"><span>♙</span><b>NO PILOTS FOUND.</b><p>No hay registros que coincidan con los filtros seleccionados.</p></div></td></tr>';return;}
     tbody.innerHTML=rows.map(p=>{
       const name=escapeHTML(p.driver_name||p.username||'Unnamed pilot');
-      const username=escapeHTML(p.username||'');
+      const username=String(p.username||'');
+      const showUsername=username && username.toLowerCase()!==String(p.driver_name||'').toLowerCase();
       const avatar=p.photo_url||p.avatar_url;
-      const img=avatar?`<img src="${escapeHTML(avatar)}" alt="" loading="lazy">`:'';
+      const img=avatar?`<img src="${escapeHTML(avatar)}" alt="" loading="lazy">`:`<span class="pilot-avatar-fallback">HRL</span>`;
       const teamStatus=(p.team_status||'EXTERNAL').toUpperCase();
       const category=(p.pilot_level||'ACADEMIA').toUpperCase();
       const account=(p.user_status||'active').toUpperCase();
       const visibility=Number(p.is_public)===1?'PUBLIC':'PRIVATE';
-      return `<tr><td><div class="pilot-person">${img}<span><b>${name}</b><small>${username}</small></span></div></td><td>${escapeHTML(nice(teamStatus))}</td><td>${escapeHTML(nice(category))}</td><td>${escapeHTML(nice(account))}</td><td>${escapeHTML(nice(visibility))}</td><td><span class="pilot-readonly-label">VIEW ONLY</span></td></tr>`;
+      return `<tr><td><div class="pilot-person">${img}<span class="pilot-person-copy"><b>${name}</b>${showUsername?`<small>${escapeHTML(username)}</small>`:''}</span></div></td><td>${escapeHTML(nice(teamStatus))}</td><td>${escapeHTML(nice(category))}</td><td>${escapeHTML(nice(account))}</td><td>${escapeHTML(nice(visibility))}</td><td><span class="pilot-readonly-label">VIEW ONLY</span></td></tr>`;
     }).join('');
   };
   document.getElementById('logout').addEventListener('click',e=>{e.preventDefault();sessionStorage.removeItem('hrl_session');location.replace('login.html');});
