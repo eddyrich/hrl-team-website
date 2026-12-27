@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <title>ADMIN CONTROL CENTER | HRL TEAM</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="inner admin-page">
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a>
+      <div class="admin-header-label"><span class="admin-live-dot"></span> CONTROL CENTER</div>
+      <div class="navright"><a class="logout-link" href="dashboard.html">MY DASHBOARD</a><a class="logout-link" href="#" id="logout">LOG OUT</a></div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <aside class="admin-sidebar">
+      <div class="admin-side-heading">MANAGEMENT</div>
+      <a class="admin-nav-item active" href="#overview" data-section="overview"><span>▦</span> Overview</a>
+      <a class="admin-nav-item" href="#pilots" data-section="pilots"><span>♙</span> Pilots</a>
+      <a class="admin-nav-item" href="#setups" data-section="setups"><span>⚙</span> Setup Center</a>
+      <a class="admin-nav-item" href="#competitions" data-section="competitions"><span>♜</span> Competitions</a>
+      <a class="admin-nav-item" href="#calendar" data-section="calendar"><span>▦</span> Calendar & Events</a>
+      <a class="admin-nav-item" href="#results" data-section="results"><span>▤</span> Results</a>
+      <div class="admin-side-heading admin-side-heading-spaced">SYSTEM</div>
+      <a class="admin-nav-item" href="#admins" data-section="admins"><span>◈</span> Administrators</a>
+      <a class="admin-nav-item" href="#settings" data-section="settings"><span>⌘</span> Settings</a>
+      <div class="admin-sidebar-foot">HRL TEAM · ADMINISTRATION<br><span>BUILT TO COMPETE.</span></div>
+    </aside>
+
+    <section class="admin-main" id="admin-content" hidden>
+      <div class="admin-topline"><div><div class="kicker">HRL TEAM / PRIVATE AREA</div><h1 class="admin-title">CONTROL<br><span>CENTER.</span></h1><p class="lead">Administración central del equipo y sus operaciones.</p></div><div class="admin-user-chip"><div class="admin-user-avatar" id="admin-avatar">HRL</div><div><b id="admin-user-name">ADMINISTRATOR</b><small>HRL ADMINISTRATOR</small></div></div></div>
+
+      <div class="admin-section-heading"><div><div class="kicker">OVERVIEW / 01</div><h2>TEAM AT A GLANCE.</h2></div><span class="admin-date-label">SYSTEM STATUS <b>CONNECTED</b></span></div>
+      <div class="admin-stat-grid">
+        <article class="admin-stat-card"><span class="admin-stat-icon">♙</span><small>REGISTERED USERS</small><strong>—</strong><em>Database connection pending</em></article>
+        <article class="admin-stat-card"><span class="admin-stat-icon">◈</span><small>HRL DRIVERS</small><strong>—</strong><em>Database connection pending</em></article>
+        <article class="admin-stat-card"><span class="admin-stat-icon">⚙</span><small>PUBLISHED SETUPS</small><strong>—</strong><em>Database connection pending</em></article>
+        <article class="admin-stat-card"><span class="admin-stat-icon">♜</span><small>ACTIVE COMPETITIONS</small><strong>—</strong><em>Database connection pending</em></article>
+      </div>
+
+      <div class="admin-content-grid">
+        <section class="admin-panel"><div class="admin-panel-head"><div><div class="kicker">QUICK ACCESS</div><h3>MANAGEMENT MODULES.</h3></div><span class="admin-panel-mark">HRL / 01</span></div>
+          <div class="admin-module-grid">
+            <a class="admin-module" href="#pilots" data-section="pilots"><span>♙</span><b>PILOT MANAGEMENT</b><small>Profiles, levels and team status.</small><i>OPEN MODULE →</i></a>
+            <a class="admin-module" href="#setups" data-section="setups"><span>⚙</span><b>SETUP CENTER</b><small>Create, review and publish setups.</small><i>OPEN MODULE →</i></a>
+            <a class="admin-module" href="#competitions" data-section="competitions"><span>♜</span><b>COMPETITIONS</b><small>Championships and seasons.</small><i>OPEN MODULE →</i></a>
+            <a class="admin-module" href="#results" data-section="results"><span>▤</span><b>RESULTS</b><small>Manage team race results.</small><i>OPEN MODULE →</i></a>
+          </div>
+        </section>
+        <section class="admin-panel admin-activity"><div class="kicker">SYSTEM / 02</div><h3>ADMIN ACTIVITY.</h3><div class="admin-activity-item"><span class="admin-activity-dot"></span><div><b>Admin panel initialized</b><small>Visual interface ready. Data modules not connected yet.</small></div></div><div class="admin-activity-item"><span class="admin-activity-dot"></span><div><b>Discord authentication</b><small id="admin-auth-status">Verifying administrator permissions...</small></div></div><div class="admin-security-note"><b>SECURITY FIRST</b><p>Every administrative action will be validated by the HRL API. Hiding this page is not the security boundary.</p></div></section>
+      </div>
+      <div class="admin-footer-note">HRL TEAM ADMINISTRATION <span>·</span> PRIVATE ACCESS <span>·</span> BUILT TO COMPETE.</div>
+    </section>
+
+    <section class="admin-access-state" id="admin-access-state"><div class="admin-access-mark">HRL</div><div class="kicker">SECURE ADMINISTRATION</div><h1>VERIFYING<br>ACCESS.</h1><p id="admin-access-message">Comprobando tu sesión y permisos de administrador...</p></section>
+  </main>
+
+  <script>
+  (() => {
+    const API = 'https://hrl-team-api.eduardoeddyyrich.workers.dev';
+    const token = sessionStorage.getItem('hrl_session');
+    const state = document.getElementById('admin-access-state');
+    const content = document.getElementById('admin-content');
+    const message = document.getElementById('admin-access-message');
+    const showState = (title, description, redirect) => {
+      state.querySelector('h1').innerHTML = title;
+      message.textContent = description;
+      if (redirect) setTimeout(() => window.location.replace(redirect), 1800);
+    };
+    document.getElementById('logout').addEventListener('click', event => {
+      event.preventDefault();
+      sessionStorage.removeItem('hrl_session');
+      window.location.replace('login.html');
+    });
+    if (!token) {
+      showState('ACCESS<br>REQUIRED.', 'Inicia sesión con Discord para continuar.', 'login.html');
+      return;
+    }
+    fetch(`${API}/auth/me`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(async response => {
+        const data = await response.json();
+        if (!response.ok || !data.success || !data.user) throw new Error('SESSION_INVALID');
+        return data.user;
+      })
+      .then(user => {
+        if (!(user.is_admin === 1 || user.is_admin === true || user.is_admin === '1')) {
+          showState('ACCESS<br>DENIED.', 'Tu cuenta no tiene permisos de administrador. Volverás al Dashboard.', 'dashboard.html');
+          return;
+        }
+        document.getElementById('admin-user-name').textContent = user.driver_name || user.username || 'ADMINISTRATOR';
+        const avatar = document.getElementById('admin-avatar');
+        if (user.avatar_url) {
+          avatar.textContent = '';
+          const img = document.createElement('img');
+          img.src = user.avatar_url;
+          img.alt = 'Discord avatar';
+          avatar.appendChild(img);
+        }
+        document.getElementById('admin-auth-status').textContent = 'Administrator permission confirmed.';
+        state.hidden = true;
+        content.hidden = false;
+      })
+      .catch(() => {
+        sessionStorage.removeItem('hrl_session');
+        showState('SESSION<br>EXPIRED.', 'No se pudo validar tu sesión. Vuelve a iniciar sesión.', 'login.html');
+      });
+    document.querySelectorAll('[data-section]').forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      const section = link.dataset.section;
+      if (section === 'overview') { window.location.hash = 'overview'; return; }
+      document.querySelectorAll('[data-section]').forEach(item => item.classList.toggle('active', item.dataset.section === section));
+      const names = { pilots: 'PILOT MANAGEMENT', setups: 'SETUP CENTER', competitions: 'COMPETITIONS', calendar: 'CALENDAR & EVENTS', results: 'RESULTS', admins: 'ADMINISTRATORS', settings: 'SYSTEM SETTINGS' };
+      document.querySelector('.admin-section-heading h2').textContent = names[section] || 'MODULE';
+      document.querySelector('.admin-section-heading .kicker').textContent = `HRL TEAM / ${section.toUpperCase()}`;
+      document.querySelector('.admin-content-grid').innerHTML = `<section class="admin-panel admin-module-placeholder"><div class="kicker">MODULE / IN DEVELOPMENT</div><h3>${names[section] || 'MODULE'}.</h3><p>La estructura está preparada. En la siguiente etapa conectaremos este módulo con la base de datos y las funciones seguras del Worker.</p><a class="text-link" href="#overview" data-section="overview">← BACK TO OVERVIEW</a></section>`;
+      window.location.hash = section;
+    }));
+  })();
+  </script>
+</body>
+</html>
