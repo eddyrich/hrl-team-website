@@ -67,7 +67,7 @@
         <label class="pilot-form-wide">BIOGRAPHY<textarea id="edit-biography" rows="4" maxlength="1200" placeholder="Pilot biography..."></textarea></label>
       </div>
       <div class="pilot-protected-fields"><div><small>DISCORD USERNAME · READ ONLY</small><b id="edit-discord-username">—</b></div><div><small>EMAIL · READ ONLY</small><b id="edit-email">—</b></div></div>
-      <div class="pilot-modal-actions"><span id="pilot-modal-status">Los cambios aún no se guardan.</span><button type="button" class="pilot-modal-cancel" id="pilot-modal-cancel">CANCEL</button><button type="submit" class="pilot-modal-save" disabled>SAVE CHANGES</button></div>
+      <div class="pilot-modal-actions"><span id="pilot-modal-status">Los cambios aún no se guardan.</span><button type="button" class="pilot-modal-cancel" id="pilot-modal-cancel">CANCEL</button><button type="submit" class="pilot-modal-save">SAVE CHANGES</button></div>
     </form>
   </section>
 </div>
@@ -101,7 +101,10 @@
     document.getElementById('edit-is-public').value=Number(p.is_public)===1?'1':'0';
     document.getElementById('edit-discord-username').textContent=p.username||'—';
     document.getElementById('edit-email').textContent=p.email||'—';
-    document.getElementById('pilot-modal-status').textContent='La edición se habilitará al conectar el guardado seguro.';
+    document.getElementById('pilot-modal-status').textContent='Edita los campos y guarda los cambios.';
+    const saveButton=editForm.querySelector('[type=submit]');
+    saveButton.disabled=false;
+    saveButton.textContent='SAVE CHANGES';
     modal.hidden=false;
   };
   const show=(title,description,redirect)=>{
@@ -146,7 +149,35 @@
   document.getElementById('pilot-modal-close').addEventListener('click',closeModal);
   document.getElementById('pilot-modal-cancel').addEventListener('click',closeModal);
   modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
-  editForm.addEventListener('submit',e=>{e.preventDefault();});
+  editForm.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const saveButton=editForm.querySelector('[type=submit]');
+    const status=document.getElementById('pilot-modal-status');
+    const photo=document.getElementById('edit-photo-url').value.trim();
+    if(photo && !/^https:\/\//i.test(photo)){status.textContent='La fotografía debe usar una URL HTTPS.';return;}
+    const payload={
+      driver_id:Number(document.getElementById('edit-driver-id').value),
+      driver_name:document.getElementById('edit-driver-name').value.trim(),
+      country:document.getElementById('edit-country').value.trim(),
+      photo_url:photo,
+      driver_number:document.getElementById('edit-driver-number').value.trim(),
+      biography:document.getElementById('edit-biography').value.trim(),
+      team_status:document.getElementById('edit-team-status').value,
+      pilot_level:document.getElementById('edit-pilot-level').value,
+      is_public:Number(document.getElementById('edit-is-public').value)
+    };
+    if(!payload.driver_name){status.textContent='El nombre público del piloto es obligatorio.';return;}
+    saveButton.disabled=true;saveButton.textContent='SAVING...';status.textContent='Guardando cambios de forma segura...';
+    try{
+      const response=await fetch(`${API}/admin/pilots/update`,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const data=await response.json();
+      if(!response.ok||!data.success)throw new Error(data.error||`HTTP ${response.status}`);
+      const index=pilots.findIndex(p=>Number(p.driver_id)===payload.driver_id);
+      if(index!==-1)pilots[index]={...pilots[index],...payload};
+      render();status.textContent='Cambios guardados correctamente.';saveButton.textContent='SAVED';
+      setTimeout(closeModal,650);
+    }catch(error){status.textContent=error.message||'No se pudieron guardar los cambios.';saveButton.disabled=false;saveButton.textContent='SAVE CHANGES';}
+  });
   document.getElementById('logout').addEventListener('click',e=>{e.preventDefault();sessionStorage.removeItem('hrl_session');location.replace('login.html');});
   if(!token){show('ACCESS<br>REQUIRED.','Inicia sesión con Discord para continuar.','login.html');return;}
   fetch(`${API}/auth/me`,{method:'GET',cache:'no-store',headers:{Authorization:`Bearer ${token}`,'Cache-Control':'no-cache','Pragma':'no-cache'}})
