@@ -49,6 +49,29 @@
   </section>
   <section class="admin-access-state" id="pilot-access-state"><div class="admin-access-mark">HRL</div><div class="kicker">SECURE ADMINISTRATION</div><h1>VERIFYING<br>ACCESS.</h1><p id="pilot-access-message">Comprobando tu sesión y permisos de administrador...</p></section>
 </main>
+
+<div class="pilot-modal-backdrop" id="pilot-edit-modal" hidden>
+  <section class="pilot-edit-modal" role="dialog" aria-modal="true" aria-labelledby="pilot-modal-title">
+    <div class="pilot-modal-head"><div><div class="kicker">HRL TEAM / ROSTER MANAGEMENT</div><h2 id="pilot-modal-title">EDIT DRIVER <span>PROFILE.</span></h2></div><button type="button" class="pilot-modal-close" id="pilot-modal-close" aria-label="Close">×</button></div>
+    <p class="pilot-modal-intro">Actualiza la información pública y la clasificación del piloto. Los datos de Discord permanecen protegidos.</p>
+    <form id="pilot-edit-form">
+      <input type="hidden" id="edit-driver-id">
+      <div class="pilot-form-grid">
+        <label>DRIVER NAME<input id="edit-driver-name" type="text" maxlength="80" placeholder="HRL EDY"></label>
+        <label>COUNTRY / NATIONALITY<input id="edit-country" type="text" maxlength="80" placeholder="Mexico"></label>
+        <label>PROFILE PHOTO URL<input id="edit-photo-url" type="url" maxlength="500" placeholder="https://..."></label>
+        <label>DRIVER NUMBER<input id="edit-driver-number" type="text" maxlength="12" placeholder=" e.g. 27"></label>
+        <label>TEAM STATUS<select id="edit-team-status"><option value="HRL">HRL</option><option value="EXTERNAL">EXTERNAL</option></select></label>
+        <label>PILOT CATEGORY<select id="edit-pilot-level"><option value="ACADEMIA">ACADEMIA</option><option value="APEX">APEX</option><option value="REDLINE">REDLINE</option></select></label>
+        <label>PROFILE VISIBILITY<select id="edit-is-public"><option value="0">PRIVATE</option><option value="1">PUBLIC</option></select></label>
+        <label class="pilot-form-wide">BIOGRAPHY<textarea id="edit-biography" rows="4" maxlength="1200" placeholder="Pilot biography..."></textarea></label>
+      </div>
+      <div class="pilot-protected-fields"><div><small>DISCORD USERNAME · READ ONLY</small><b id="edit-discord-username">—</b></div><div><small>EMAIL · READ ONLY</small><b id="edit-email">—</b></div></div>
+      <div class="pilot-modal-actions"><span id="pilot-modal-status">Los cambios aún no se guardan.</span><button type="button" class="pilot-modal-cancel" id="pilot-modal-cancel">CANCEL</button><button type="submit" class="pilot-modal-save" disabled>SAVE CHANGES</button></div>
+    </form>
+  </section>
+</div>
+
 <script>
 (() => {
   const API='https://hrl-team-api.eduardoeddyyrich.workers.dev';
@@ -62,6 +85,25 @@
   const teamFilter=document.getElementById('pilot-team-filter');
   const levelFilter=document.getElementById('pilot-level-filter');
   let pilots=[];
+  const modal=document.getElementById('pilot-edit-modal');
+  const editForm=document.getElementById('pilot-edit-form');
+  const closeModal=()=>{modal.hidden=true;};
+  const openModal=p=>{
+    if(!p.driver_id){alert('Este usuario todavía no tiene un perfil de piloto asociado.');return;}
+    document.getElementById('edit-driver-id').value=p.driver_id;
+    document.getElementById('edit-driver-name').value=p.driver_name||'';
+    document.getElementById('edit-country').value=p.country||'';
+    document.getElementById('edit-photo-url').value=p.photo_url||'';
+    document.getElementById('edit-driver-number').value=p.driver_number??'';
+    document.getElementById('edit-biography').value=p.biography||'';
+    document.getElementById('edit-team-status').value=(p.team_status||'EXTERNAL').toUpperCase();
+    document.getElementById('edit-pilot-level').value=(p.pilot_level||'ACADEMIA').toUpperCase();
+    document.getElementById('edit-is-public').value=Number(p.is_public)===1?'1':'0';
+    document.getElementById('edit-discord-username').textContent=p.username||'—';
+    document.getElementById('edit-email').textContent=p.email||'—';
+    document.getElementById('pilot-modal-status').textContent='La edición se habilitará al conectar el guardado seguro.';
+    modal.hidden=false;
+  };
   const show=(title,description,redirect)=>{
     state.querySelector('h1').innerHTML=title;
     message.textContent=description;
@@ -92,9 +134,19 @@
       const category=(p.pilot_level||'ACADEMIA').toUpperCase();
       const account=(p.user_status||'active').toUpperCase();
       const visibility=Number(p.is_public)===1?'PUBLIC':'PRIVATE';
-      return `<tr><td><div class="pilot-person">${img}<span class="pilot-person-copy"><b>${name}</b>${showUsername?`<small>${escapeHTML(username)}</small>`:''}</span></div></td><td>${escapeHTML(nice(teamStatus))}</td><td>${escapeHTML(nice(category))}</td><td>${escapeHTML(nice(account))}</td><td>${escapeHTML(nice(visibility))}</td><td><span class="pilot-readonly-label">VIEW ONLY</span></td></tr>`;
+      return `<tr><td><div class="pilot-person">${img}<span class="pilot-person-copy"><b>${name}</b>${showUsername?`<small>${escapeHTML(username)}</small>`:''}</span></div></td><td>${escapeHTML(nice(teamStatus))}</td><td>${escapeHTML(nice(category))}</td><td>${escapeHTML(nice(account))}</td><td>${escapeHTML(nice(visibility))}</td><td><button type="button" class="pilot-edit-button" data-edit-pilot="${escapeHTML(p.user_id)}">EDIT</button></td></tr>`;
     }).join('');
   };
+  tbody.addEventListener('click',e=>{
+    const button=e.target.closest('[data-edit-pilot]');
+    if(!button)return;
+    const pilot=pilots.find(p=>String(p.user_id)===button.dataset.editPilot);
+    if(pilot)openModal(pilot);
+  });
+  document.getElementById('pilot-modal-close').addEventListener('click',closeModal);
+  document.getElementById('pilot-modal-cancel').addEventListener('click',closeModal);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+  editForm.addEventListener('submit',e=>{e.preventDefault();});
   document.getElementById('logout').addEventListener('click',e=>{e.preventDefault();sessionStorage.removeItem('hrl_session');location.replace('login.html');});
   if(!token){show('ACCESS<br>REQUIRED.','Inicia sesión con Discord para continuar.','login.html');return;}
   fetch(`${API}/auth/me`,{method:'GET',cache:'no-store',headers:{Authorization:`Bearer ${token}`,'Cache-Control':'no-cache','Pragma':'no-cache'}})
