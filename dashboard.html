@@ -22,6 +22,8 @@
     <div class="admin-side-heading admin-side-heading-spaced">HRL TEAM</div>
     <a class="admin-nav-item" href="team.html"><span>♧</span> Team Roster</a>
     <a class="admin-nav-item" href="about.html"><span>◈</span> About HRL</a>
+    <div class="admin-side-heading admin-side-heading-spaced" id="admin-tools-heading" hidden>ADMINISTRATION</div>
+    <a class="admin-nav-item" id="admin-sidebar-link" href="admin.html" hidden><span>◆</span> Control Center</a>
     <div class="admin-sidebar-foot">HRL TEAM · DRIVER PORTAL<br><span>BUILT TO COMPETE.</span></div>
   </aside>
   <section class="admin-main" id="driver-content" hidden>
@@ -89,7 +91,11 @@
       setText('driver-footer-note','HRL TEAM DRIVER PORTAL · PRIVATE ACCESS · BUILT TO COMPETE.');
       const avatarUrl=user.avatar_url;
       ['driver-avatar','driver-profile-avatar'].forEach(id=>{const el=document.getElementById(id);if(avatarUrl&&el){el.textContent='';const img=document.createElement('img');img.src=avatarUrl;img.alt='Discord avatar';el.appendChild(img);}});
-      if(user.is_admin===1||user.is_admin===true||user.is_admin==='1')document.getElementById('admin-center-link').hidden=false;
+      if(user.is_admin===1||user.is_admin===true||user.is_admin==='1'){
+        document.getElementById('admin-center-link').hidden=false;
+        document.getElementById('admin-tools-heading').hidden=false;
+        document.getElementById('admin-sidebar-link').hidden=false;
+      }
       state.hidden=true;content.hidden=false;
     })
     .catch(()=>{sessionStorage.removeItem('hrl_session');showState('SESSION<br>EXPIRED.','No se pudo validar tu sesión. Vuelve a iniciar sesión.','login.html');});
