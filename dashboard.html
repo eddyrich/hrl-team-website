@@ -1,11 +1,77 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090c"><title>DASHBOARD | HRL TEAM</title><link rel="stylesheet" href="assets/style.css"></head>
-<body class="inner"><header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a><nav class="navlinks" id="nav"><a href="index.html">HOME</a><a href="team.html">TEAM</a><a href="setups.html">SETUP CENTER</a><a href="competitions.html">COMPETITIONS</a><a href="calendar.html">CALENDAR</a><a href="results.html">RESULTS</a><a href="about.html">ABOUT HRL</a></nav><div class="navright"><a class="login-link" href="login.html">LOG OUT</a><button class="menu-btn" id="menu" aria-label="Abrir menú">☰</button></div></div></header>
+<body class="inner"><header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a><nav class="navlinks" id="nav"><a href="index.html">HOME</a><a href="team.html">TEAM</a><a href="setups.html">SETUP CENTER</a><a href="competitions.html">COMPETITIONS</a><a href="calendar.html">CALENDAR</a><a href="results.html">RESULTS</a><a href="about.html">ABOUT HRL</a></nav><div class="navright"><a class="login-link" href="#" id="logout">LOG OUT</a><button class="menu-btn" id="menu" aria-label="Abrir menú">☰</button></div></div></header>
 <div class="page-hero"><div class="wrap"><div class="eyebrow">HRL DRIVER PORTAL / DASHBOARD</div><h1 class="page-title">YOUR<br>RACE CENTER.</h1><p class="lead">Tu actividad, tus próximos eventos y tu progreso dentro de HRL.</p></div></div>
-<main class="page-content"><div class="wrap"><div class="dashboard-top"><div><div class="kicker">OVERVIEW / 01</div><h2 class="section" style="padding:0;font:800 42px 'Barlow Condensed';margin:5px 0">WELCOME, PILOT.</h2><p class="lead">Este es tu espacio personal dentro del equipo.</p></div><span class="level">DEMO ACCOUNT</span></div>
-<div class="profile-strip"><div class="profile-avatar">HRL</div><div><div class="meta">PILOT PROFILE</div><h2>YOUR DRIVER NAME</h2><p>HRL TEAM · APEX · SIM RACING DRIVER</p></div></div>
+<main class="page-content"><div class="wrap"><div class="dashboard-top"><div><div class="kicker">OVERVIEW / 01</div><h2 class="section" id="welcome-name" style="padding:0;font:800 42px 'Barlow Condensed';margin:5px 0">WELCOME, PILOT.</h2><p class="lead">Este es tu espacio personal dentro del equipo.</p></div><span class="level" id="profile-level">LOADING PROFILE</span></div>
+<div class="profile-strip"><div class="profile-avatar" id="profile-avatar">HRL</div><div><div class="meta">PILOT PROFILE</div><h2 id="profile-name">LOADING...</h2><p id="profile-description">Consultando tu perfil de piloto...</p><p id="profile-email" class="empty-note"></p></div></div>
 <div class="dashboard-grid"><section class="dashboard-panel"><div class="kicker">02 / PERFORMANCE</div><h3>YOUR SEASON AT A GLANCE.</h3><div class="stat-grid"><div class="stat-box"><strong>--</strong><span>RACE STARTS</span></div><div class="stat-box"><strong>--</strong><span>TOP 5 FINISHES</span></div><div class="stat-box"><strong>--</strong><span>BEST RESULT</span></div></div><p class="empty-note" style="margin-top:16px">Tus estadísticas aparecerán aquí cuando el sistema de resultados esté conectado.</p></section>
 <section class="dashboard-panel"><div class="kicker">03 / NEXT UP</div><h3>UPCOMING EVENTS.</h3><div class="dashboard-list"><div class="dashboard-list-item"><div>Next HRL event<small>Event details will appear here</small></div><span class="status-tag">TBD</span></div><div class="dashboard-list-item"><div>Competition schedule<small>Check the team calendar</small></div><span class="status-tag">VIEW</span></div></div><a class="text-link" href="calendar.html">OPEN CALENDAR →</a></section></div>
 <div class="dashboard-shortcuts"><a class="shortcut" href="setups.html"><div class="kicker">01 / PERFORMANCE</div><b>SETUP CENTER</b><span>Consult available setups.</span></a><a class="shortcut" href="results.html"><div class="kicker">02 / HISTORY</div><b>TEAM RESULTS</b><span>Review HRL competition results.</span></a><a class="shortcut" href="competitions.html"><div class="kicker">03 / RACING</div><b>COMPETITIONS</b><span>Explore championships and seasons.</span></a></div>
-<p class="empty-note" style="margin-top:22px">Dashboard visual de demostración. Los datos, accesos y acciones todavía no están conectados a cuentas ni a la base de datos.</p></div></main>
-<footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="brand"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></div><div class="footer-links"><a href="team.html">TEAM</a><a href="setups.html">SETUP CENTER</a><a href="competitions.html">COMPETITIONS</a><a href="calendar.html">CALENDAR</a><a href="results.html">RESULTS</a><a href="about.html">ABOUT</a></div></div><div class="copyright">© 2026 HRL TEAM · BUILT TO COMPETE.</div></div></footer><script>const nav=document.getElementById('nav');document.getElementById('menu')?.addEventListener('click',()=>nav.classList.toggle('open'));</script></body></html>
+<p class="empty-note" id="dashboard-message" style="margin-top:22px">Tu perfil se está cargando desde HRL TEAM.</p></div></main>
+<footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="brand"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></div><div class="footer-links"><a href="team.html">TEAM</a><a href="setups.html">SETUP CENTER</a><a href="competitions.html">COMPETITIONS</a><a href="calendar.html">CALENDAR</a><a href="results.html">RESULTS</a><a href="about.html">ABOUT</a></div></div><div class="copyright">© 2026 HRL TEAM · BUILT TO COMPETE.</div></div></footer><script>
+(() => {
+  const API = 'https://hrl-team-api.eduardoeddyyrich.workers.dev';
+  const nav = document.getElementById('nav');
+  document.getElementById('menu')?.addEventListener('click', () => nav.classList.toggle('open'));
+
+  // Discord returns the short-lived session token in the URL fragment.
+  // Fragments are not sent to the web server; store it for this tab only.
+  const fragment = new URLSearchParams(window.location.hash.slice(1));
+  const returnedSession = fragment.get('session');
+  if (returnedSession) {
+    sessionStorage.setItem('hrl_session', returnedSession);
+    history.replaceState(null, document.title, window.location.pathname + window.location.search);
+  }
+
+  const token = sessionStorage.getItem('hrl_session');
+  if (!token) {
+    window.location.replace('login.html');
+    return;
+  }
+
+  const setText = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value ?? '';
+  };
+
+  fetch(`${API}/auth/me`, {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` }
+  })
+  .then(async response => {
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.error || 'Sesión no válida.');
+    return data.user;
+  })
+  .then(user => {
+    const pilotName = user.driver_name || user.username || 'PILOTO HRL';
+    const level = (user.pilot_level || 'academia').toUpperCase();
+    const team = user.team_status === 'hrl' ? 'HRL TEAM' : 'EXTERNAL';
+    setText('welcome-name', `WELCOME, ${pilotName.toUpperCase()}.`);
+    setText('profile-name', pilotName);
+    setText('profile-description', `${team} · ${level} · SIM RACING DRIVER`);
+    setText('profile-level', `${team} / ${level}`);
+    setText('profile-email', user.email || 'Correo no disponible');
+    const avatar = document.getElementById('profile-avatar');
+    if (avatar && user.avatar_url) {
+      avatar.textContent = '';
+      const image = document.createElement('img');
+      image.src = user.avatar_url;
+      image.alt = 'Avatar de Discord';
+      image.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:inherit';
+      avatar.appendChild(image);
+    }
+    setText('dashboard-message', 'Perfil conectado correctamente con tu cuenta de HRL TEAM.');
+  })
+  .catch(error => {
+    sessionStorage.removeItem('hrl_session');
+    window.location.replace(`login.html?error=login_failed`);
+  });
+
+  document.getElementById('logout')?.addEventListener('click', event => {
+    event.preventDefault();
+    sessionStorage.removeItem('hrl_session');
+    window.location.replace('login.html');
+  });
+})();
+</script></body></html>

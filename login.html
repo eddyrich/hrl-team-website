@@ -1,3 +1,17 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090c"><title>LOGIN | HRL TEAM</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><main class="auth-shell"><section class="auth-visual"><div class="auth-visual-copy"><div class="eyebrow">HRL TEAM / DRIVER PORTAL</div><h1>YOUR RACE.<br><span style="color:var(--purple2)">YOUR TEAM.</span></h1><p class="lead">Un espacio central para seguir tu actividad dentro de HRL.</p></div></section><section class="auth-panel"><div class="auth-card"><a class="auth-brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a><div class="kicker">DRIVER PORTAL / 01</div><h2>WELCOME BACK.</h2><p>Inicia sesión para entrar a tu espacio de piloto.</p><form class="auth-form" onsubmit="event.preventDefault();document.getElementById('demo-message').hidden=false"><label>CORREO O USUARIO<input type="text" placeholder="Tu correo o usuario" autocomplete="username" required></label><label>CONTRASEÑA<input type="password" placeholder="Tu contraseña" autocomplete="current-password" required></label><button class="btn" type="submit">INICIAR SESIÓN</button></form><p id="demo-message" class="empty-note" hidden style="margin-top:14px">Esta es una vista de demostración. El inicio de sesión todavía no está conectado.</p><div class="auth-divider">O CONTINÚA CON</div><a class="discord-btn" href="#" onclick="event.preventDefault();alert('La conexión con Discord se habilitará en una siguiente etapa.');">DISCORD</a><p class="auth-note">¿Aún no tienes acceso? Contacta a un administrador de HRL.</p><a class="auth-back" href="index.html">← VOLVER AL SITIO</a></div></section></main></body></html>
+<body><main class="auth-shell"><section class="auth-visual"><div class="auth-visual-copy"><div class="eyebrow">HRL TEAM / DRIVER PORTAL</div><h1>YOUR RACE.<br><span style="color:var(--purple2)">YOUR TEAM.</span></h1><p class="lead">Un espacio central para seguir tu actividad dentro de HRL.</p></div></section><section class="auth-panel"><div class="auth-card"><a class="auth-brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a><div class="kicker">DRIVER PORTAL / 01</div><h2>WELCOME BACK.</h2><p>Inicia sesión para entrar a tu espacio de piloto.</p><div id="auth-message" class="empty-note" role="status" aria-live="polite" hidden style="margin:0 0 18px"></div><div class="auth-divider">ACCESO SEGURO</div><a class="discord-btn" href="https://hrl-team-api.eduardoeddyyrich.workers.dev/auth/discord/login">CONTINUAR CON DISCORD</a><p class="auth-note">¿Aún no tienes acceso? Contacta a un administrador de HRL.</p><a class="auth-back" href="index.html">← VOLVER AL SITIO</a></div></section></main><script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const message = document.getElementById('auth-message');
+  const errors = {
+    discord_auth: 'No se pudo completar la autorización de Discord. Inténtalo de nuevo.',
+    login_failed: 'No se pudo iniciar sesión. Comprueba tu cuenta e inténtalo otra vez.'
+  };
+  const error = params.get('error');
+  if (error && errors[error]) {
+    message.textContent = errors[error];
+    message.hidden = false;
+  }
+})();
+</script></body></html>
