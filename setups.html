@@ -87,7 +87,7 @@
   <div class="wrap nav">
     <a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a>
     <nav class="navlinks" id="nav" aria-label="Main navigation">
-      <a href="index.html" data-i18n="navHome">HOME</a><a href="team.html" data-i18n="navTeam">TEAM</a><a href="setups.html" data-i18n="navSetups">SETUP CENTER</a><a href="competitions.html" data-i18n="navCompetitions">COMPETITIONS</a><a href="calendar.html" data-i18n="navCalendar">CALENDAR</a><a href="results.html" data-i18n="navResults">RESULTS</a>
+      <a href="index.html" data-i18n="navHome">INICIO</a><a href="team.html" data-i18n="navTeam">EQUIPO</a><a href="setups.html" data-i18n="navSetups">CENTRO DE SETUPS</a><a href="integrantes.html" data-i18n="navMembers">INTEGRANTES</a><a href="competitions.html" data-i18n="navCompetitions">COMPETICIONES</a><a href="results.html" data-i18n="navResults">RESULTADOS</a>
     </nav>
     <div class="navright"><div class="auth-nav" id="auth-nav"><a class="login-link" href="login.html" data-i18n="login">LOGIN</a></div><button class="lang" id="lang" type="button" aria-label="Change language">ES / EN</button><button class="menu-btn" id="menu" type="button" aria-label="Open menu">☰</button></div>
   </div>
@@ -159,7 +159,7 @@
   </section>
 </main>
 
-<footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="brand"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></div><div class="footer-links"><a href="team.html" data-i18n="navTeam">TEAM</a><a href="setups.html" data-i18n="navSetups">SETUP CENTER</a><a href="competitions.html" data-i18n="navCompetitions">COMPETITIONS</a><a href="calendar.html" data-i18n="navCalendar">CALENDAR</a><a href="results.html" data-i18n="navResults">RESULTS</a></div></div><div class="copyright">© 2026 HRL TEAM · BUILT TO COMPETE. <span style="float:right">SIM RACING ORGANIZATION</span></div></div></footer>
+<footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="brand"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></div><div class="footer-links"><a href="index.html">INICIO</a><a href="team.html">EQUIPO</a><a href="setups.html">CENTRO DE SETUPS</a><a href="integrantes.html">INTEGRANTES</a><a href="competitions.html">COMPETICIONES</a><a href="results.html">RESULTADOS</a></div></div><div class="copyright">© 2026 HRL TEAM · BUILT TO COMPETE. <span style="float:right">SIM RACING ORGANIZATION</span></div></div></footer>
 
 <script>
 (() => {
@@ -169,7 +169,7 @@
   menu?.addEventListener('click',()=>nav?.classList.toggle('open'));
   const translations={
     es:{
-      navHome:'INICIO',navTeam:'EQUIPO',navSetups:'CENTRO DE SETUPS',navCompetitions:'COMPETICIONES',navCalendar:'CALENDARIO',navResults:'RESULTADOS',login:'INICIAR SESIÓN',
+      navHome:'INICIO',navTeam:'EQUIPO',navSetups:'CENTRO DE SETUPS',navMembers:'INTEGRANTES',navCompetitions:'COMPETICIONES',navResults:'RESULTADOS',login:'INICIAR SESIÓN',
       heroLead:'Cada setup es parte de nuestro trabajo de preparación: una herramienta para encontrar confianza, consistencia y rendimiento en pista.',heroIndex:'INGENIERÍA CON PROPÓSITO · DESARROLLADOS PARA COMPETIR',heroCta:'ACCEDER A MIS SETUPS',heroSecondary:'CONOCE NUESTRO ENFOQUE',
       approachIntro:'No buscamos únicamente una vuelta rápida. Trabajamos para que cada piloto tenga una base clara, competitiva y confiable para afrontar cada circuito.',approachCopy:'Un buen setup debe ayudar al piloto a entender el comportamiento del auto, aprovechar sus fortalezas y mantener el control durante toda la sesión. La velocidad importa, pero también la estabilidad y la repetibilidad.',
       balanceTitle:'EQUILIBRIO',balanceCopy:'Una plataforma estable y predecible que permita al piloto atacar con confianza.',controlTitle:'CONTROL',controlCopy:'Respuestas claras del auto para gestionar frenada, tracción y cambios de dirección.',consistencyTitle:'CONSISTENCIA',consistencyCopy:'Un comportamiento repetible que ayude a sostener el ritmo vuelta tras vuelta.',
@@ -178,7 +178,7 @@
       stepOneTitle:'Inicia sesión con Discord',stepOneCopy:'Ingresa con la cuenta vinculada a tu perfil de piloto HRL.',stepTwoTitle:'Abre tu dashboard',stepTwoCopy:'Entra al espacio privado de consulta de setups.',stepThreeTitle:'Encuentra tu configuración',stepThreeCopy:'Consulta las opciones disponibles según tu nivel.',finalCopy:'Piloto HRL: ingresa a tu dashboard para consultar las configuraciones disponibles para ti.',finalCta:'IR AL DASHBOARD DE SETUPS'
     },
     en:{
-      navHome:'HOME',navTeam:'TEAM',navSetups:'SETUP CENTER',navCompetitions:'COMPETITIONS',navCalendar:'CALENDAR',navResults:'RESULTS',login:'LOGIN',
+      navHome:'HOME',navTeam:'TEAM',navSetups:'SETUP CENTER',navMembers:'DRIVERS',navCompetitions:'COMPETITIONS',navResults:'RESULTS',login:'LOGIN',
       heroLead:'Every setup is part of our preparation process: a tool to build confidence, consistency and performance on track.',heroIndex:'ENGINEERED WITH PURPOSE · DEVELOPED TO COMPETE',heroCta:'ACCESS YOUR SETUPS',heroSecondary:'DISCOVER OUR APPROACH',
       approachIntro:'We are not chasing a single fast lap. We work to give every driver a clear, competitive and reliable foundation for every circuit.',approachCopy:'A good setup should help a driver understand the car, use its strengths and stay in control throughout a session. Speed matters, but so do stability and repeatability.',
       balanceTitle:'BALANCE',balanceCopy:'A stable and predictable platform that allows drivers to push with confidence.',controlTitle:'CONTROL',controlCopy:'Clear car responses to manage braking, traction and changes of direction.',consistencyTitle:'CONSISTENCY',consistencyCopy:'Repeatable behavior that helps drivers maintain pace lap after lap.',
