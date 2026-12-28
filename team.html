@@ -1,14 +1,174 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090c"><title>HRL TEAM | BUILT TO COMPETE</title><link rel="stylesheet" href="assets/style.css"><style>
-.login-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;margin-left:8px;background:#7650a2;border:1px solid #8f67bb;color:#fff!important;font-size:10px;font-weight:800;letter-spacing:1.4px;text-decoration:none;white-space:nowrap;transition:.2s}
-.login-link:hover{background:#936bc0;transform:translateY(-1px)}
-@media(max-width:900px){.login-link{margin:10px 0 0;padding:12px 18px}}
-</style></head><body class="inner"><header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a><nav class="navlinks" id="nav"><a href="index.html">HOME</a><a href="team.html">TEAM</a><a href="setups.html">SETUP CENTER</a><a href="competitions.html">COMPETITIONS</a><a href="calendar.html">CALENDAR</a><a href="results.html">RESULTS</a><a href="about.html">ABOUT HRL</a></nav><div class="navright"><div class="auth-nav" id="auth-nav"><a class="login-link" href="login.html">LOGIN</a></div><button class="lang" id="lang">ES / EN</button><button class="menu-btn" id="menu" aria-label="Open menu">☰</button></div></div></header><div class="page-hero"><div class="wrap"><div class="eyebrow">HRL TEAM / ORGANIZATION</div><h1 class="page-title">BUILT AS<br>ONE TEAM.</h1><p class="lead">A structure designed to develop drivers, strengthen performance and compete at every level.</p></div></div><main class="page-content"><div class="wrap"><div class="section-head"><div><div class="kicker">01 / TEAM STRUCTURE</div><h2>THREE LEVELS. ONE DIRECTION.</h2><p>Each level has a clear purpose within the competitive and development structure of HRL.</p></div></div>
-<div class="card-grid">
-<article class="content-card"><div class="card-body"><div class="meta">01 / DRIVER DEVELOPMENT</div><h3>ACADEMIA</h3><p>The development foundation of HRL. Focused on learning, consistency, racecraft and building the habits required to progress.</p><span class="level">DEVELOPMENT</span></div></article>
-<article class="content-card"><div class="card-body"><div class="meta">02 / COMPETITIVE PROGRESSION</div><h3>APEX</h3><p>The intermediate competitive level. Drivers work on pace, race execution and consistency while preparing for the highest level.</p><span class="level">PROGRESSION</span></div></article>
-<article class="content-card"><div class="card-body"><div class="meta">03 / ELITE PERFORMANCE</div><h3>REDLINE</h3><p>The highest competitive level within HRL, bringing together drivers focused on performance, precision and representing the team at the top.</p><span class="level">ELITE</span></div></article>
-</div>
-<div class="about-block"><div class="kicker">04 / HOW WE WORK</div><h2>A SHARED STANDARD.</h2><p class="lead">The structure connects driver development with competitive participation. Progress is built through preparation, feedback, commitment and performance.</p></div>
-<div class="section-head"><div><div class="kicker">05 / TEAM DIRECTORY</div><h2>OUR DRIVERS.</h2><p>Active HRL drivers will be presented here, organized by their current level.</p></div></div>
-<div class="card-grid"><article class="driver-card"><div class="driver-photo">HRL</div><div class="driver-info"><h3>REDLINE DRIVERS</h3><p>ACTIVE ROSTER</p><span class="level">REDLINE</span></div></article><article class="driver-card"><div class="driver-photo">HRL</div><div class="driver-info"><h3>APEX DRIVERS</h3><p>ACTIVE ROSTER</p><span class="level">APEX</span></div></article><article class="driver-card"><div class="driver-photo">HRL</div><div class="driver-info"><h3>ACADEMIA DRIVERS</h3><p>ACTIVE ROSTER</p><span class="level">ACADEMIA</span></div></article></div>
-<p class="empty-note" style="margin-top:25px">Roster names, portraits and administrator assignments will be added with the official HRL information.</p></div></main><footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="brand"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></div><div class="footer-links"><a href="team.html">TEAM</a><a href="setups.html">SETUP CENTER</a><a href="competitions.html">COMPETITIONS</a><a href="calendar.html">CALENDAR</a><a href="results.html">RESULTS</a><a href="about.html">ABOUT</a></div></div><div class="copyright">© 2026 HRL TEAM · BUILT TO COMPETE. <span style="float:right">SIM RACING ORGANIZATION</span></div></div></footer><script>const nav=document.getElementById('nav');document.getElementById('menu')?.addEventListener('click',()=>nav.classList.toggle('open'));const file=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.navlinks a').forEach(a=>{if(a.getAttribute('href')===file)a.classList.add('active')});document.getElementById('lang')?.addEventListener('click',e=>{const b=e.currentTarget;b.textContent=b.textContent==='ES / EN'?'EN / ES':'ES / EN';});</script><script src="assets/auth-nav.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <title>HRL TEAM | BUILT TO COMPETE</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* TEAM page only — intentionally scoped to avoid changing other pages. */
+    .team-page{--team-purple:#7650a2;--team-ink:#111015;--team-paper:#f0eef2;--team-muted:#6e6875}
+    .team-page .site-header{position:sticky;background:#0c0b10;border-bottom:1px solid #ffffff18}
+    .team-page .page-hero{position:relative;overflow:hidden;padding:142px 0 86px;background:radial-gradient(ellipse at 78% 12%,#49305f 0%,#21182a 34%,#0c0b10 76%);border-bottom:0}
+    .team-page .page-hero:after{content:"HRL";position:absolute;right:max(2vw,calc((100vw - 1240px)/2));bottom:-.25em;font:900 clamp(180px,30vw,390px)/.8 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.07em;color:#ffffff08;pointer-events:none}
+    .team-page .page-hero .wrap{position:relative;z-index:1}
+    .team-page .eyebrow{color:#c5a4e7}
+    .team-page .page-title{font-size:clamp(66px,10vw,118px);line-height:.82;letter-spacing:-.035em;margin:22px 0 25px;max-width:850px}
+    .team-page .lead{max-width:570px;font-size:15px;line-height:1.8;color:#d0c9d7}
+    .team-page .hero-index{display:flex;align-items:center;gap:13px;margin-top:36px;color:#b9afc4;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .team-page .hero-index:before{content:"";width:42px;height:2px;background:#a77bdc}
+    .team-page .team-section{padding:88px 0}
+    .team-page .team-section.light{background:var(--team-paper);color:#17141b}
+    .team-page .team-section.dark{background:#0e0d12;color:#fff;border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d}
+    .team-page .section-head{align-items:end;margin-bottom:36px}
+    .team-page .section-head h2,.team-page .work-copy h2{font-size:clamp(43px,6vw,68px);line-height:.9;letter-spacing:-.02em;margin:10px 0 14px}
+    .team-page .section-head p{max-width:570px;font-size:13px;line-height:1.8;margin:0}
+    .team-page .light .kicker{color:#7650a2}
+    .team-page .dark .kicker{color:#bd99e3}
+    .team-page .light .section-head p{color:var(--team-muted)}
+    .team-page .dark .section-head p{color:#aaa3b1}
+    .team-page .level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .team-page .level-card{position:relative;min-height:310px;padding:27px 25px 25px;background:#fff;border:1px solid #dcd7e1;box-shadow:0 12px 34px #21152b0a;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+    .team-page .level-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:var(--team-purple)}
+    .team-page .level-card:after{content:attr(data-number);position:absolute;right:12px;top:14px;font:900 108px/.9 'Barlow Condensed',Impact,sans-serif;color:#7650a20c;pointer-events:none}
+    .team-page .level-card:hover{transform:translateY(-6px);box-shadow:0 22px 42px #21152b16;border-color:#b99bd4}
+    .team-page .level-card .meta{position:relative;z-index:1;color:#7650a2;font-size:9px;letter-spacing:1.7px}
+    .team-page .level-card h3{position:relative;z-index:1;font:800 43px/.95 'Barlow Condensed',Impact,sans-serif;letter-spacing:.01em;margin:42px 0 13px;color:#17141b}
+    .team-page .level-card p{position:relative;z-index:1;color:#6e6875;font-size:12px;line-height:1.85;margin:0 0 26px;max-width:330px}
+    .team-page .level-card .level{align-self:flex-start;margin-top:auto;border-color:#d3c5e1;color:#68468e;background:#f7f3fa;padding:6px 9px}
+    .team-page .work-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px;align-items:center}
+    .team-page .work-number{font:900 clamp(130px,22vw,250px)/.75 'Barlow Condensed',Impact,sans-serif;color:#ffffff0b;letter-spacing:-.07em}
+    .team-page .work-copy h2{margin:12px 0 22px}
+    .team-page .work-copy .lead{max-width:650px;margin:0;color:#bcb5c5}
+    .team-page .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+    .team-page .principle{padding:17px 16px;border:1px solid #ffffff20;background:#ffffff06}
+    .team-page .principle b{display:block;font:700 22px 'Barlow Condensed',Impact,sans-serif;letter-spacing:.04em;color:#fff;margin-bottom:5px}
+    .team-page .principle span{font-size:10px;line-height:1.6;color:#aaa2b2}
+    .team-page .directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .team-page .directory-card{background:#fff;border:1px solid #dcd7e1;overflow:hidden;transition:transform .25s,box-shadow .25s}
+    .team-page .directory-card:hover{transform:translateY(-5px);box-shadow:0 20px 38px #21152b16}
+    .team-page .directory-art{height:190px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#2a2034,#100e14)}
+    .team-page .directory-art:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff24;transform:rotate(45deg)}
+    .team-page .directory-art:after{content:"";position:absolute;width:125%;height:1px;background:#ffffff30;transform:rotate(-24deg)}
+    .team-page .directory-art strong{position:relative;z-index:1;font:900 78px/.8 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.04em;color:#ffffffdf}
+    .team-page .directory-card:nth-child(2) .directory-art{background:linear-gradient(135deg,#49345e,#17121d)}
+    .team-page .directory-card:nth-child(3) .directory-art{background:linear-gradient(135deg,#211b28,#09090c)}
+    .team-page .directory-info{padding:21px 22px 23px}
+    .team-page .directory-info h3{font:800 29px/.95 'Barlow Condensed',Impact,sans-serif;color:#17141b;margin:0 0 7px}
+    .team-page .directory-info p{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#7a7180;margin:0 0 15px}
+    .team-page .directory-info .level{border-color:#d3c5e1;color:#68468e;background:#f7f3fa}
+    .team-page .empty-note{margin-top:24px;background:#e7e3ea;border-color:#cfc6d7;color:#6e6875;line-height:1.7}
+    .team-page .site-footer{background:#0b0a0e}
+    .team-page .lang{min-width:76px;border-color:#71568a;background:#21182a;font-weight:800}
+    .team-page .lang:hover{background:#382748}
+    @media(max-width:900px){.team-page .level-grid,.team-page .directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.team-page .work-layout{grid-template-columns:1fr;gap:20px}.team-page .work-number{font-size:130px}.team-page .team-section{padding:72px 0}}
+    @media(max-width:600px){.team-page .page-hero{padding:122px 0 64px}.team-page .page-title{font-size:76px}.team-page .level-grid,.team-page .directory-grid{grid-template-columns:1fr}.team-page .level-card{min-height:270px}.team-page .principles{grid-template-columns:1fr}.team-page .section-head{display:block}.team-page .team-section{padding:62px 0}.team-page .directory-art{height:170px}}
+  </style>
+</head>
+<body class="inner team-page">
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a>
+    <nav class="navlinks" id="nav" aria-label="Main navigation">
+      <a href="index.html" data-i18n="navHome">HOME</a><a href="team.html" data-i18n="navTeam">TEAM</a><a href="setups.html" data-i18n="navSetups">SETUP CENTER</a><a href="competitions.html" data-i18n="navCompetitions">COMPETITIONS</a><a href="calendar.html" data-i18n="navCalendar">CALENDAR</a><a href="results.html" data-i18n="navResults">RESULTS</a><a href="about.html" data-i18n="navAbout">ABOUT HRL</a>
+    </nav>
+    <div class="navright"><div class="auth-nav" id="auth-nav"><a class="login-link" href="login.html" data-i18n="login">LOGIN</a></div><button class="lang" id="lang" type="button" aria-label="Change language">ES / EN</button><button class="menu-btn" id="menu" type="button" aria-label="Open menu">☰</button></div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">HRL TEAM / ORGANIZATION</div>
+    <h1 class="page-title">BUILT AS<br>ONE TEAM.</h1>
+    <p class="lead" data-i18n="heroLead">A structure designed to develop drivers, strengthen performance and compete at every level.</p>
+    <div class="hero-index" data-i18n="heroIndex">ONE ORGANIZATION · THREE COMPETITIVE LEVELS</div>
+  </div>
+</section>
+
+<main>
+  <section class="team-section light">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">01 / TEAM STRUCTURE</div><h2>THREE LEVELS.<br>ONE DIRECTION.</h2><p data-i18n="structureIntro">Each level has a clear purpose within the competitive and development structure of HRL.</p></div></div>
+      <div class="level-grid">
+        <article class="level-card" data-number="01"><div class="meta" data-i18n="academiaMeta">01 / DRIVER DEVELOPMENT</div><h3>ACADEMIA</h3><p data-i18n="academiaCopy">The development foundation of HRL. Focused on learning, consistency, racecraft and building the habits required to progress.</p><span class="level" data-i18n="academiaTag">DEVELOPMENT</span></article>
+        <article class="level-card" data-number="02"><div class="meta" data-i18n="apexMeta">02 / COMPETITIVE PROGRESSION</div><h3>APEX</h3><p data-i18n="apexCopy">The intermediate competitive level. Drivers work on pace, race execution and consistency while preparing for the highest level.</p><span class="level" data-i18n="apexTag">PROGRESSION</span></article>
+        <article class="level-card" data-number="03"><div class="meta" data-i18n="redlineMeta">03 / ELITE PERFORMANCE</div><h3>REDLINE</h3><p data-i18n="redlineCopy">The highest competitive level within HRL, bringing together drivers focused on performance, precision and representing the team at the top.</p><span class="level" data-i18n="redlineTag">ELITE</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section dark">
+    <div class="wrap work-layout">
+      <div class="work-number" aria-hidden="true">04</div>
+      <div class="work-copy"><div class="kicker">04 / HOW WE WORK</div><h2>A SHARED<br>STANDARD.</h2><p class="lead" data-i18n="workCopy">The structure connects driver development with competitive participation. Progress is built through preparation, feedback, commitment and performance.</p>
+        <div class="principles"><div class="principle"><b data-i18n="principleOne">PREPARATION</b><span data-i18n="principleOneCopy">Arrive ready to learn, train and compete.</span></div><div class="principle"><b data-i18n="principleTwo">FEEDBACK</b><span data-i18n="principleTwoCopy">Use review and communication to improve.</span></div><div class="principle"><b data-i18n="principleThree">COMMITMENT</b><span data-i18n="principleThreeCopy">Build consistency through focused effort.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section light">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">05 / TEAM DIRECTORY</div><h2>OUR DRIVERS.</h2><p data-i18n="directoryIntro">Explore the HRL driver groups, organized by their current competitive level.</p></div></div>
+      <div class="directory-grid">
+        <article class="directory-card"><div class="directory-art"><strong>RL</strong></div><div class="directory-info"><h3>REDLINE DRIVERS</h3><p data-i18n="activeRoster">ACTIVE ROSTER</p><span class="level">REDLINE</span></div></article>
+        <article class="directory-card"><div class="directory-art"><strong>AP</strong></div><div class="directory-info"><h3>APEX DRIVERS</h3><p data-i18n="activeRoster">ACTIVE ROSTER</p><span class="level">APEX</span></div></article>
+        <article class="directory-card"><div class="directory-art"><strong>AC</strong></div><div class="directory-info"><h3>ACADEMIA DRIVERS</h3><p data-i18n="activeRoster">ACTIVE ROSTER</p><span class="level">ACADEMIA</span></div></article>
+      </div>
+      <p class="empty-note" data-i18n="rosterNote">Driver names, portraits and administrator assignments will be displayed once the official HRL roster information is available.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="brand"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></div><div class="footer-links"><a href="team.html" data-i18n="navTeam">TEAM</a><a href="setups.html" data-i18n="navSetups">SETUP CENTER</a><a href="competitions.html" data-i18n="navCompetitions">COMPETITIONS</a><a href="calendar.html" data-i18n="navCalendar">CALENDAR</a><a href="results.html" data-i18n="navResults">RESULTS</a><a href="about.html" data-i18n="navAboutShort">ABOUT</a></div></div><div class="copyright">© 2026 HRL TEAM · BUILT TO COMPETE. <span style="float:right">SIM RACING ORGANIZATION</span></div></div></footer>
+
+<script>
+(() => {
+  const nav = document.getElementById('nav');
+  const menu = document.getElementById('menu');
+  const langButton = document.getElementById('lang');
+  const file = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.navlinks a').forEach(a => { if (a.getAttribute('href') === file) a.classList.add('active'); });
+  menu?.addEventListener('click', () => nav?.classList.toggle('open'));
+
+  const translations = {
+    en: {
+      navHome:'HOME',navTeam:'TEAM',navSetups:'SETUP CENTER',navCompetitions:'COMPETITIONS',navCalendar:'CALENDAR',navResults:'RESULTS',navAbout:'ABOUT HRL',navAboutShort:'ABOUT',login:'LOGIN',
+      heroLead:'A structure designed to develop drivers, strengthen performance and compete at every level.',heroIndex:'ONE ORGANIZATION · THREE COMPETITIVE LEVELS',structureIntro:'Each level has a clear purpose within the competitive and development structure of HRL.',
+      academiaMeta:'01 / DRIVER DEVELOPMENT',academiaCopy:'The development foundation of HRL. Focused on learning, consistency, racecraft and building the habits required to progress.',academiaTag:'DEVELOPMENT',
+      apexMeta:'02 / COMPETITIVE PROGRESSION',apexCopy:'The intermediate competitive level. Drivers work on pace, race execution and consistency while preparing for the highest level.',apexTag:'PROGRESSION',
+      redlineMeta:'03 / ELITE PERFORMANCE',redlineCopy:'The highest competitive level within HRL, bringing together drivers focused on performance, precision and representing the team at the top.',redlineTag:'ELITE',
+      workCopy:'The structure connects driver development with competitive participation. Progress is built through preparation, feedback, commitment and performance.',principleOne:'PREPARATION',principleOneCopy:'Arrive ready to learn, train and compete.',principleTwo:'FEEDBACK',principleTwoCopy:'Use review and communication to improve.',principleThree:'COMMITMENT',principleThreeCopy:'Build consistency through focused effort.',
+      directoryIntro:'Explore the HRL driver groups, organized by their current competitive level.',activeRoster:'ACTIVE ROSTER',rosterNote:'Driver names, portraits and administrator assignments will be displayed once the official HRL roster information is available.'
+    },
+    es: {
+      navHome:'INICIO',navTeam:'EQUIPO',navSetups:'CENTRO DE SETUPS',navCompetitions:'COMPETICIONES',navCalendar:'CALENDARIO',navResults:'RESULTADOS',navAbout:'SOBRE HRL',navAboutShort:'NOSOTROS',login:'INICIAR SESIÓN',
+      heroLead:'Una estructura diseñada para desarrollar pilotos, fortalecer el rendimiento y competir en todos los niveles.',heroIndex:'UNA ORGANIZACIÓN · TRES NIVELES COMPETITIVOS',structureIntro:'Cada nivel tiene un propósito definido dentro de la estructura competitiva y de desarrollo de HRL.',
+      academiaMeta:'01 / DESARROLLO DE PILOTOS',academiaCopy:'La base de desarrollo de HRL. Enfocada en el aprendizaje, la constancia, la técnica de carrera y los hábitos necesarios para progresar.',academiaTag:'DESARROLLO',
+      apexMeta:'02 / PROGRESIÓN COMPETITIVA',apexCopy:'El nivel competitivo intermedio. Los pilotos trabajan en ritmo, ejecución de carrera y consistencia mientras se preparan para el máximo nivel.',apexTag:'PROGRESIÓN',
+      redlineMeta:'03 / RENDIMIENTO ÉLITE',redlineCopy:'El nivel competitivo más alto de HRL. Reúne a pilotos enfocados en el rendimiento, la precisión y en representar al equipo en lo más alto.',redlineTag:'ÉLITE',
+      workCopy:'La estructura conecta el desarrollo de pilotos con la participación competitiva. El progreso se construye mediante preparación, retroalimentación, compromiso y rendimiento.',principleOne:'PREPARACIÓN',principleOneCopy:'Llegar listos para aprender, entrenar y competir.',principleTwo:'RETROALIMENTACIÓN',principleTwoCopy:'Aprovechar el análisis y la comunicación para mejorar.',principleThree:'COMPROMISO',principleThreeCopy:'Construir consistencia mediante el esfuerzo enfocado.',
+      directoryIntro:'Conoce los grupos de pilotos de HRL, organizados según su nivel competitivo actual.',activeRoster:'PLANTILLA ACTIVA',rosterNote:'Los nombres, retratos y asignaciones administrativas de los pilotos se mostrarán cuando esté disponible la información oficial de la plantilla HRL.'
+    }
+  };
+  const applyLanguage = language => {
+    const selected = translations[language] ? language : 'en';
+    document.documentElement.lang = selected;
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      const value = translations[selected][element.dataset.i18n];
+      if (value !== undefined) element.textContent = value;
+    });
+    langButton.textContent = selected === 'en' ? 'EN / ES' : 'ES / EN';
+    langButton.setAttribute('aria-label', selected === 'en' ? 'Change language to Spanish' : 'Cambiar idioma a inglés');
+    langButton.setAttribute('aria-pressed', selected === 'es' ? 'true' : 'false');
+    try { localStorage.setItem('hrl-language', selected); } catch (_) {}
+  };
+  let initialLanguage = 'en';
+  try { initialLanguage = localStorage.getItem('hrl-language') || 'en'; } catch (_) {}
+  applyLanguage(initialLanguage);
+  langButton?.addEventListener('click', () => applyLanguage(document.documentElement.lang === 'en' ? 'es' : 'en'));
+})();
+</script>
+<script src="assets/auth-nav.js"></script>
+</body>
+</html>
