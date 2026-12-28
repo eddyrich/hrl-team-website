@@ -473,3 +473,40 @@ body:not(.inner) .discipline-track i{background:#8e62c7}
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { transition: none !important; transform: none !important; }
 }
+
+
+/* HRL hero: image -> dark fade -> next image */
+.hero-slides {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #050408;
+}
+.hero-slide {
+  opacity: 0;
+  z-index: 1;
+  transform: scale(1.025);
+  transition: opacity 1.3s ease-in-out, transform 7s ease-out;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  z-index: 2;
+  transform: scale(1);
+}
+.hero-slide.is-darkening {
+  opacity: 0;
+  z-index: 3;
+  transform: scale(1.01);
+  transition: opacity 1.1s ease-in-out, transform 1.1s ease-in-out;
+}
+.hero-slide.is-revealing {
+  opacity: 1;
+  z-index: 2;
+  transform: scale(1);
+  transition: opacity 1.3s ease-in-out, transform 1.3s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none !important; transform: none !important; }
+}

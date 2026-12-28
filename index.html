@@ -272,13 +272,14 @@ languageButton?.addEventListener('click', () => {
   const slides = Array.from(hero.querySelectorAll('.hero-slide'));
   if (slides.length < 2) return;
 
-  const intervalMs = 6500;
-  const fadeMs = 1800;
+  const intervalMs = 7000;
+  const fadeOutMs = 1100;
+  const darkHoldMs = 350;
+  const fadeInMs = 1300;
   let active = 0;
   let timer = null;
-  let locked = false;
+  let transitioning = false;
 
-  // Preload every background before the first automatic transition.
   const imageUrls = slides.map(slide => {
     const match = (slide.getAttribute('style') || '').match(/url\(['"]?(.*?)['"]?\)/i);
     return match ? match[1] : null;
@@ -296,37 +297,45 @@ languageButton?.addEventListener('click', () => {
   });
 
   slides.forEach((slide, index) => {
+    slide.classList.remove('is-active', 'is-leaving', 'is-darkening', 'is-revealing');
     slide.style.zIndex = index === 0 ? '2' : '1';
-    slide.classList.toggle('is-active', index === 0);
-    slide.classList.remove('is-leaving');
+    if (index === 0) slide.classList.add('is-active');
   });
 
   const showNext = () => {
-    if (locked) return;
-    locked = true;
+    if (transitioning) return;
+    transitioning = true;
 
     const previous = slides[active];
     const nextIndex = (active + 1) % slides.length;
     const next = slides[nextIndex];
 
-    // Keep the outgoing image visible underneath while the incoming one fades in.
+    // Phase 1: fade the current photo down to black.
     previous.classList.remove('is-active');
-    previous.classList.add('is-leaving');
-    next.style.zIndex = '3';
-    next.classList.remove('is-leaving');
-    next.classList.add('is-active');
+    previous.classList.add('is-darkening');
 
     window.setTimeout(() => {
-      previous.classList.remove('is-leaving');
+      // Phase 2: while the hero is fully dark, swap the underlying photo.
+      previous.classList.remove('is-darkening');
       previous.style.zIndex = '1';
+
+      next.classList.remove('is-darkening', 'is-active');
       next.style.zIndex = '2';
-      active = nextIndex;
-      locked = false;
-    }, fadeMs + 100);
+
+      window.setTimeout(() => {
+        // Phase 3: reveal the next photo from black.
+        next.classList.add('is-revealing');
+        window.setTimeout(() => {
+          next.classList.remove('is-revealing');
+          next.classList.add('is-active');
+          active = nextIndex;
+          transitioning = false;
+        }, fadeInMs + 80);
+      }, darkHoldMs);
+    }, fadeOutMs + 80);
   };
 
   Promise.all(imageUrls.map(preload)).then(() => {
-    // Allow the browser to paint the initial slide before starting the rotation.
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         timer = window.setInterval(showNext, intervalMs);
