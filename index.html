@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090c"><meta name="description" content="HRL TEAM — Sim racing organization. Driven by performance. United by competition."><meta property="og:title" content="HRL TEAM | BUILT TO COMPETE"><meta property="og:description" content="Driven by performance. United by competition."><meta property="og:type" content="website"><title>HRL TEAM | BUILT TO COMPETE</title><link rel="stylesheet" href="assets/style.css"><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090c"><meta name="description" content="HRL TEAM — Sim racing organization. Driven by performance. United by competition."><meta property="og:title" content="HRL TEAM | BUILT TO COMPETE"><meta property="og:description" content="Driven by performance. United by competition."><meta property="og:type" content="website"><title>HRL TEAM | BUILT TO COMPETE</title><link rel="stylesheet" href="assets/style.css"><style>
 .login-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;margin-left:8px;background:#7650a2;border:1px solid #8f67bb;color:#fff!important;font-size:10px;font-weight:800;letter-spacing:1.4px;text-decoration:none;white-space:nowrap;transition:.2s}
 .login-link:hover{background:#936bc0;transform:translateY(-1px)}
 @media(max-width:900px){.login-link{margin:10px 0 0;padding:12px 18px}}
@@ -46,8 +46,229 @@ document.querySelectorAll('.navlinks a').forEach(link => {
   if (link.getAttribute('href') === file) link.classList.add('active');
 });
 
-document.getElementById('lang')?.addEventListener('click', event => {
-  const button = event.currentTarget;
-  button.textContent = button.textContent === 'ES / EN' ? 'EN / ES' : 'ES / EN';
+// Bilingual content for the Home page. Spanish is the default language.
+const homeTranslations = {
+  es: {
+    eyebrow: 'ORGANIZACIÓN DE SIM RACING · HRL',
+    heroTitle: 'HECHOS PARA<br><span>COMPETIR.</span>',
+    heroText: 'Impulsados por el rendimiento. Unidos por la competición. Conoce al equipo, los campeonatos y a las personas detrás de HRL.',
+    meetTeam: 'CONOCE AL EQUIPO',
+    exploreCompetitions: 'EXPLORAR COMPETICIONES',
+    identityKicker: '01 / NUESTRA IDENTIDAD',
+    identityTitle: 'MÁS QUE<br>UN EQUIPO DE CARRERAS.',
+    identityText: 'HRL TEAM es una organización de sim racing construida alrededor de la competición, el desarrollo y la búsqueda constante del rendimiento. Desde la formación de pilotos hasta las carreras de resistencia, cada vuelta forma parte de una ambición mayor.',
+    discover: 'DESCUBRE HRL →',
+    eventsKicker: '02 / LO QUE VIENE',
+    eventsTitle: 'PRÓXIMOS EVENTOS.',
+    eventsText: 'Un vistazo al calendario competitivo. Visita el calendario para consultar la programación completa.',
+    fullCalendar: 'CALENDARIO COMPLETO →',
+    formula: 'FÓRMULA · CAMPEONATO',
+    grandPrix: 'Fin de semana de Gran Premio',
+    grandPrixText: 'Detalles de la ronda y pilotos HRL participantes.',
+    eventDetails: 'DETALLES DEL EVENTO →',
+    gt: 'GT · RESISTENCIA',
+    endurance: 'Desafío de resistencia',
+    enduranceText: 'Actividad de equipos y pilotos a lo largo de la parrilla.',
+    hrlCompetition: 'HRL · COMPETICIÓN',
+    briefing: 'Próxima reunión de carrera',
+    briefingText: 'Sigue el calendario de próximas competiciones.',
+    explore: 'EXPLORAR →',
+    lineupKicker: '03 / LA PARRILLA HRL',
+    lineupTitle: 'NUESTROS PILOTOS.',
+    lineupText: 'Tres niveles de desarrollo. Una misma mentalidad competitiva.',
+    allDrivers: 'VER TODOS LOS PILOTOS →',
+    redline: 'RENDIMIENTO ÉLITE',
+    apex: 'DESARROLLO COMPETITIVO',
+    academia: 'DESARROLLO DE PILOTOS',
+    competeKicker: '04 / COMPITE CON HRL',
+    gridTitle: 'LA PARRILLA<br>TE ESPERA.',
+    gridText: 'Explora los campeonatos y ligas en los que compiten los pilotos HRL, desde carreras sprint hasta pruebas de resistencia.',
+    viewCompetitions: 'VER COMPETICIONES',
+    setupKicker: '05 / CENTRO DE SETUPS',
+    setupTitle: 'ENCUENTRA TU<br>RENDIMIENTO.',
+    setupText: 'Explora setups mediante una selección guiada: juego, circuito, monoplaza y configuración disponible.',
+    exploreSetups: 'EXPLORAR SETUPS',
+    navHome: 'INICIO',
+    navTeam: 'EQUIPO',
+    navSetups: 'CENTRO DE SETUPS',
+    navCompetitions: 'COMPETICIONES',
+    navCalendar: 'CALENDARIO',
+    navResults: 'RESULTADOS',
+    navAbout: 'SOBRE HRL',
+    copyright: '© 2026 HRL TEAM · HECHOS PARA COMPETIR.',
+    organization: 'ORGANIZACIÓN DE SIM RACING',
+    footerTeam: 'EQUIPO', footerSetups: 'CENTRO DE SETUPS',
+    footerCompetitions: 'COMPETICIONES', footerCalendar: 'CALENDARIO',
+    footerResults: 'RESULTADOS',
+    disciplines: ['ORGANIZACIÓN DE SIM RACING','FÓRMULA','GT Y RESISTENCIA','DESARROLLO DE PILOTOS','HECHOS PARA COMPETIR']
+  },
+  en: {
+    eyebrow: 'SIM RACING ORGANIZATION · HRL',
+    heroTitle: 'BUILT TO<br><span>COMPETE.</span>',
+    heroText: 'Driven by performance. United by competition. Discover the team, the championships and the people behind HRL.',
+    meetTeam: 'MEET THE TEAM',
+    exploreCompetitions: 'EXPLORE COMPETITIONS',
+    identityKicker: '01 / OUR IDENTITY',
+    identityTitle: 'MORE THAN<br>A RACING TEAM.',
+    identityText: 'HRL TEAM is a sim racing organization built around competition, development and a shared pursuit of performance. From driver development to endurance racing, every lap is part of a bigger ambition.',
+    discover: 'DISCOVER HRL →',
+    eventsKicker: '02 / WHAT’S NEXT',
+    eventsTitle: 'UPCOMING EVENTS.',
+    eventsText: 'A snapshot of the competitive calendar. Visit the calendar for the complete schedule.',
+    fullCalendar: 'FULL CALENDAR →',
+    formula: 'FORMULA · CHAMPIONSHIP',
+    grandPrix: 'Grand Prix Weekend',
+    grandPrixText: 'Round details and participating HRL drivers.',
+    eventDetails: 'EVENT DETAILS →',
+    gt: 'GT · ENDURANCE',
+    endurance: 'Endurance Challenge',
+    enduranceText: 'Team and driver activity across the grid.',
+    hrlCompetition: 'HRL · COMPETITION',
+    briefing: 'Next Race Briefing',
+    briefingText: 'Follow the upcoming competition schedule.',
+    explore: 'EXPLORE →',
+    lineupKicker: '03 / THE HRL GRID',
+    lineupTitle: 'OUR DRIVERS.',
+    lineupText: 'Three development levels. One competitive mindset.',
+    allDrivers: 'VIEW ALL DRIVERS →',
+    redline: 'ELITE PERFORMANCE',
+    apex: 'COMPETITIVE DEVELOPMENT',
+    academia: 'DRIVER DEVELOPMENT',
+    competeKicker: '04 / COMPETE WITH HRL',
+    gridTitle: 'THE GRID<br>IS WAITING.',
+    gridText: 'Explore the championships and leagues where HRL drivers compete, from sprint racing to endurance events.',
+    viewCompetitions: 'VIEW COMPETITIONS',
+    setupKicker: '05 / SETUP CENTER',
+    setupTitle: 'FIND YOUR<br>PERFORMANCE.',
+    setupText: 'Browse setups through a guided selection: game, circuit, car and available configuration.',
+    exploreSetups: 'EXPLORE SETUPS',
+    navHome: 'HOME',
+    navTeam: 'TEAM',
+    navSetups: 'SETUP CENTER',
+    navCompetitions: 'COMPETITIONS',
+    navCalendar: 'CALENDAR',
+    navResults: 'RESULTS',
+    navAbout: 'ABOUT HRL',
+    copyright: '© 2026 HRL TEAM · BUILT TO COMPETE.',
+    organization: 'SIM RACING ORGANIZATION',
+    footerTeam: 'TEAM', footerSetups: 'SETUP CENTER',
+    footerCompetitions: 'COMPETITIONS', footerCalendar: 'CALENDAR',
+    footerResults: 'RESULTS',
+    disciplines: ['SIM RACING ORGANIZATION','FORMULA RACING','GT & ENDURANCE','DRIVER DEVELOPMENT','BUILT TO COMPETE']
+  }
+};
+
+const languageButton = document.getElementById('lang');
+const languageTargets = {
+  eyebrow: '.hero .eyebrow',
+  heroTitle: '.hero h1',
+  heroText: '.hero-content > p',
+  meetTeam: '.hero .actions a:first-child',
+  exploreCompetitions: '.hero .actions a:last-child',
+  identityKicker: '.identity-copy .kicker',
+  identityTitle: '.identity-copy h2',
+  identityText: '.identity-copy p',
+  discover: '.identity-copy .text-link',
+  eventsKicker: '.section.alt .section-head .kicker',
+  eventsTitle: '.section.alt .section-head h2',
+  eventsText: '.section.alt .section-head p',
+  fullCalendar: '.section.alt .section-head .text-link',
+  formula: '.event-card:nth-child(1) .meta',
+  grandPrix: '.event-card:nth-child(1) h3',
+  grandPrixText: '.event-card:nth-child(1) .card-body p',
+  eventDetails: '.event-card:nth-child(1) .text-link',
+  gt: '.event-card:nth-child(2) .meta',
+  endurance: '.event-card:nth-child(2) h3',
+  enduranceText: '.event-card:nth-child(2) .card-body p',
+  briefing: '.event-card:nth-child(3) h3',
+  hrlCompetition: '.event-card:nth-child(3) .meta',
+  briefingText: '.event-card:nth-child(3) .card-body p',
+  explore: '.event-card:nth-child(3) .text-link',
+  lineupKicker: '.card-grid ~ .unused',
+  lineupTitle: '.card-grid',
+  lineupText: '.card-grid',
+  allDrivers: '.card-grid',
+  competeKicker: '.feature-panel:first-child .kicker',
+  gridTitle: '.feature-panel:first-child h2',
+  gridText: '.feature-panel:first-child .lead',
+  viewCompetitions: '.feature-panel:first-child .btn',
+  setupKicker: '.feature-panel:nth-child(2) .kicker',
+  setupTitle: '.feature-panel:nth-child(2) h2',
+  setupText: '.feature-panel:nth-child(2) .lead',
+  exploreSetups: '.feature-panel:nth-child(2) .btn',
+  navHome: '.navlinks a[href="index.html"]',
+  navTeam: '.navlinks a[href="team.html"]',
+  navSetups: '.navlinks a[href="setups.html"]',
+  navCompetitions: '.navlinks a[href="competitions.html"]',
+  navCalendar: '.navlinks a[href="calendar.html"]',
+  navResults: '.navlinks a[href="results.html"]',
+  navAbout: '.footer-links a[href="about.html"]'
+};
+
+function applyHomeLanguage(language) {
+  const t = homeTranslations[language] || homeTranslations.es;
+  document.documentElement.lang = language;
+  Object.entries(languageTargets).forEach(([key, selector]) => {
+    if (['lineupKicker','lineupTitle','lineupText','allDrivers'].includes(key)) return;
+    const element = document.querySelector(selector);
+    if (element) element.innerHTML = t[key];
+  });
+
+  const lineupSection = [...document.querySelectorAll('.section')].find(section =>
+    section.querySelector('.driver-card')
+  );
+  if (lineupSection) {
+    const kicker = lineupSection.querySelector('.kicker');
+    const title = lineupSection.querySelector('.section-head h2');
+    const description = lineupSection.querySelector('.section-head p');
+    const link = lineupSection.querySelector('.section-head .text-link');
+    if (kicker) kicker.textContent = t.lineupKicker;
+    if (title) title.textContent = t.lineupTitle;
+    if (description) description.textContent = t.lineupText;
+    if (link) link.textContent = t.allDrivers;
+  }
+  const driverLabels = document.querySelectorAll('.driver-info p');
+  [t.redline, t.apex, t.academia].forEach((label, index) => {
+    if (driverLabels[index]) driverLabels[index].textContent = label;
+  });
+
+  const footerSelectors = [
+    '.footer-links a[href="team.html"]',
+    '.footer-links a[href="setups.html"]',
+    '.footer-links a[href="competitions.html"]',
+    '.footer-links a[href="calendar.html"]',
+    '.footer-links a[href="results.html"]'
+  ];
+  ['footerTeam','footerSetups','footerCompetitions','footerCalendar','footerResults'].forEach((key, index) => {
+    const link = document.querySelector(footerSelectors[index]);
+    if (link) link.textContent = t[key];
+  });
+  document.querySelectorAll('.discipline-track span').forEach((item, index) => {
+    if (t.disciplines[index]) item.textContent = t.disciplines[index];
+  });
+
+  const copyright = document.querySelector('.copyright');
+  if (copyright) {
+    const right = copyright.querySelector('span');
+    copyright.firstChild.textContent = t.copyright + ' ';
+    if (right) right.textContent = t.organization;
+  }
+  if (languageButton) {
+    languageButton.textContent = language === 'es' ? 'ES / EN' : 'EN / ES';
+    languageButton.setAttribute('aria-label', language === 'es' ? 'Cambiar idioma a inglés' : 'Switch language to Spanish');
+    languageButton.setAttribute('aria-pressed', String(language === 'en'));
+  }
+  try { localStorage.setItem('hrl_language', language); } catch (_) {}
+}
+
+let currentHomeLanguage = 'es';
+try {
+  currentHomeLanguage = localStorage.getItem('hrl_language') === 'en' ? 'en' : 'es';
+} catch (_) {}
+applyHomeLanguage(currentHomeLanguage);
+
+languageButton?.addEventListener('click', () => {
+  currentHomeLanguage = currentHomeLanguage === 'es' ? 'en' : 'es';
+  applyHomeLanguage(currentHomeLanguage);
 });
 </script><script src="assets/auth-nav.js"></script></body></html>
