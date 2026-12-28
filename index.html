@@ -2,17 +2,7 @@
 .login-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;margin-left:8px;background:#7650a2;border:1px solid #8f67bb;color:#fff!important;font-size:10px;font-weight:800;letter-spacing:1.4px;text-decoration:none;white-space:nowrap;transition:.2s}
 .login-link:hover{background:#936bc0;transform:translateY(-1px)}
 @media(max-width:900px){.login-link{margin:10px 0 0;padding:12px 18px}}
-</style></head><body class=""><header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a><nav class="navlinks" id="nav" aria-label="Main navigation"><a href="index.html">HOME</a><a href="team.html">TEAM</a><a href="setups.html">SETUP CENTER</a><a href="competitions.html">COMPETITIONS</a><a href="calendar.html">CALENDAR</a><a href="results.html">RESULTS</a></nav><div class="navright"><div class="auth-nav" id="auth-nav"><a class="login-link" href="login.html">LOGIN</a></div><button class="lang" id="lang">ES / EN</button><button class="menu-btn" id="menu" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false">☰</button></div></div></header><section class="hero" id="home-hero" aria-label="HRL racing disciplines">
-  <div class="hero-slides" aria-hidden="true">
-    <div class="hero-slide is-active" style="background-image:url('assets/hero-f1.webp')"></div>
-    <div class="hero-slide" style="background-image:url('assets/hero-gt3.webp')"></div>
-    <div class="hero-slide" style="background-image:url('assets/hero-lmp2.webp')"></div>
-    <div class="hero-slide" style="background-image:url('assets/hero-indycar.webp')"></div>
-    <div class="hero-slide" style="background-image:url('assets/hero-hypercar.webp')"></div>
-  </div>
-    <button type="button" class="hero-arrow hero-next" aria-label="Next category">›</button>
-  </div>
-  <div class="wrap hero-content"><div class="eyebrow">SIM RACING ORGANIZATION · EST. HRL</div><h1>BUILT TO<br><span>COMPETE.</span></h1><p>Driven by performance. United by competition. Discover the team, the championships and the people behind HRL.</p><div class="actions"><a class="btn" href="team.html">MEET THE TEAM</a><a class="btn outline" href="competitions.html">EXPLORE COMPETITIONS</a></div></div></section>
+</style></head><body class=""><header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a><nav class="navlinks" id="nav" aria-label="Main navigation"><a href="index.html">HOME</a><a href="team.html">TEAM</a><a href="setups.html">SETUP CENTER</a><a href="competitions.html">COMPETITIONS</a><a href="calendar.html">CALENDAR</a><a href="results.html">RESULTS</a></nav><div class="navright"><div class="auth-nav" id="auth-nav"><a class="login-link" href="login.html">LOGIN</a></div><button class="lang" id="lang">ES / EN</button><button class="menu-btn" id="menu" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false">☰</button></div></div></header><section class="hero"><div class="hero-team-photo" aria-hidden="true"><img src="assets/hrl-team-hero.png" alt=""></div><div class="wrap hero-content"><div class="eyebrow">SIM RACING ORGANIZATION · EST. HRL</div><h1>BUILT TO<br><span>COMPETE.</span></h1><p>Driven by performance. United by competition. Discover the team, the championships and the people behind HRL.</p><div class="actions"><a class="btn" href="team.html">MEET THE TEAM</a><a class="btn outline" href="competitions.html">EXPLORE COMPETITIONS</a></div></div></section>
 <div class="discipline-strip" aria-label="HRL racing disciplines">
   <div class="wrap discipline-track">
     <span>SIM RACING ORGANIZATION</span><i></i><span>FORMULA RACING</span><i></i><span>GT & ENDURANCE</span><i></i><span>DRIVER DEVELOPMENT</span><i></i><span>BUILT TO COMPETE</span>
@@ -60,13 +50,16 @@ document.querySelectorAll('.navlinks a').forEach(link => {
 const homeTranslations = {
   es: {
     eyebrow: 'ORGANIZACIÓN DE SIM RACING · HRL',
+    heroTitle: 'HECHOS PARA<br><span>COMPETIR.</span>',
     heroText: 'Impulsados por el rendimiento. Unidos por la competición. Conoce al equipo, los campeonatos y a las personas detrás de HRL.',
     meetTeam: 'CONOCE AL EQUIPO',
     exploreCompetitions: 'EXPLORAR COMPETICIONES',
     identityKicker: '01 / NUESTRA IDENTIDAD',
+    identityTitle: 'MÁS QUE<br>UN EQUIPO DE CARRERAS.',
     identityText: 'HRL TEAM es una organización de sim racing construida alrededor de la competición, el desarrollo y la búsqueda constante del rendimiento. Desde la formación de pilotos hasta las carreras de resistencia, cada vuelta forma parte de una ambición mayor.',
     discover: 'DESCUBRE HRL →',
     eventsKicker: '02 / LO QUE VIENE',
+    eventsTitle: 'PRÓXIMOS EVENTOS.',
     eventsText: 'Un vistazo al calendario competitivo. Visita el calendario para consultar la programación completa.',
     fullCalendar: 'CALENDARIO COMPLETO →',
     formula: 'FÓRMULA · CAMPEONATO',
@@ -81,15 +74,18 @@ const homeTranslations = {
     briefingText: 'Sigue el calendario de próximas competiciones.',
     explore: 'EXPLORAR →',
     lineupKicker: '03 / LA PARRILLA HRL',
+    lineupTitle: 'NUESTROS PILOTOS.',
     lineupText: 'Tres niveles de desarrollo. Una misma mentalidad competitiva.',
     allDrivers: 'VER TODOS LOS PILOTOS →',
     redline: 'RENDIMIENTO ÉLITE',
     apex: 'DESARROLLO COMPETITIVO',
     academia: 'DESARROLLO DE PILOTOS',
     competeKicker: '04 / COMPITE CON HRL',
+    gridTitle: 'LA PARRILLA<br>TE ESPERA.',
     gridText: 'Explora los campeonatos y ligas en los que compiten los pilotos HRL, desde carreras sprint hasta pruebas de resistencia.',
     viewCompetitions: 'VER COMPETICIONES',
     setupKicker: '05 / CENTRO DE SETUPS',
+    setupTitle: 'ENCUENTRA TU<br>RENDIMIENTO.',
     setupText: 'Explora setups mediante una selección guiada: juego, circuito, monoplaza y configuración disponible.',
     exploreSetups: 'EXPLORAR SETUPS',
     navHome: 'INICIO',
@@ -99,7 +95,7 @@ const homeTranslations = {
     navCalendar: 'CALENDARIO',
     navResults: 'RESULTADOS',
     navAbout: 'SOBRE HRL',
-    copyright: '© 2026 HRL TEAM · BUILT TO COMPETE.',
+    copyright: '© 2026 HRL TEAM · HECHOS PARA COMPETIR.',
     organization: 'ORGANIZACIÓN DE SIM RACING',
     footerTeam: 'EQUIPO', footerSetups: 'CENTRO DE SETUPS',
     footerCompetitions: 'COMPETICIONES', footerCalendar: 'CALENDARIO',
@@ -108,13 +104,16 @@ const homeTranslations = {
   },
   en: {
     eyebrow: 'SIM RACING ORGANIZATION · HRL',
+    heroTitle: 'BUILT TO<br><span>COMPETE.</span>',
     heroText: 'Driven by performance. United by competition. Discover the team, the championships and the people behind HRL.',
     meetTeam: 'MEET THE TEAM',
     exploreCompetitions: 'EXPLORE COMPETITIONS',
     identityKicker: '01 / OUR IDENTITY',
+    identityTitle: 'MORE THAN<br>A RACING TEAM.',
     identityText: 'HRL TEAM is a sim racing organization built around competition, development and a shared pursuit of performance. From driver development to endurance racing, every lap is part of a bigger ambition.',
     discover: 'DISCOVER HRL →',
     eventsKicker: '02 / WHAT’S NEXT',
+    eventsTitle: 'UPCOMING EVENTS.',
     eventsText: 'A snapshot of the competitive calendar. Visit the calendar for the complete schedule.',
     fullCalendar: 'FULL CALENDAR →',
     formula: 'FORMULA · CHAMPIONSHIP',
@@ -129,15 +128,18 @@ const homeTranslations = {
     briefingText: 'Follow the upcoming competition schedule.',
     explore: 'EXPLORE →',
     lineupKicker: '03 / THE HRL GRID',
+    lineupTitle: 'OUR DRIVERS.',
     lineupText: 'Three development levels. One competitive mindset.',
     allDrivers: 'VIEW ALL DRIVERS →',
     redline: 'ELITE PERFORMANCE',
     apex: 'COMPETITIVE DEVELOPMENT',
     academia: 'DRIVER DEVELOPMENT',
     competeKicker: '04 / COMPETE WITH HRL',
+    gridTitle: 'THE GRID<br>IS WAITING.',
     gridText: 'Explore the championships and leagues where HRL drivers compete, from sprint racing to endurance events.',
     viewCompetitions: 'VIEW COMPETITIONS',
     setupKicker: '05 / SETUP CENTER',
+    setupTitle: 'FIND YOUR<br>PERFORMANCE.',
     setupText: 'Browse setups through a guided selection: game, circuit, car and available configuration.',
     exploreSetups: 'EXPLORE SETUPS',
     navHome: 'HOME',
@@ -159,13 +161,16 @@ const homeTranslations = {
 const languageButton = document.getElementById('lang');
 const languageTargets = {
   eyebrow: '.hero .eyebrow',
+  heroTitle: '.hero h1',
   heroText: '.hero-content > p',
   meetTeam: '.hero .actions a:first-child',
   exploreCompetitions: '.hero .actions a:last-child',
   identityKicker: '.identity-copy .kicker',
+  identityTitle: '.identity-copy h2',
   identityText: '.identity-copy p',
   discover: '.identity-copy .text-link',
   eventsKicker: '.section.alt .section-head .kicker',
+  eventsTitle: '.section.alt .section-head h2',
   eventsText: '.section.alt .section-head p',
   fullCalendar: '.section.alt .section-head .text-link',
   formula: '.event-card:nth-child(1) .meta',
@@ -180,12 +185,15 @@ const languageTargets = {
   briefingText: '.event-card:nth-child(3) .card-body p',
   explore: '.event-card:nth-child(3) .text-link',
   lineupKicker: '.card-grid ~ .unused',
+  lineupTitle: '.card-grid',
   lineupText: '.card-grid',
   allDrivers: '.card-grid',
   competeKicker: '.feature-panel:first-child .kicker',
+  gridTitle: '.feature-panel:first-child h2',
   gridText: '.feature-panel:first-child .lead',
   viewCompetitions: '.feature-panel:first-child .btn',
   setupKicker: '.feature-panel:nth-child(2) .kicker',
+  setupTitle: '.feature-panel:nth-child(2) h2',
   setupText: '.feature-panel:nth-child(2) .lead',
   exploreSetups: '.feature-panel:nth-child(2) .btn',
   navHome: '.navlinks a[href="index.html"]',
@@ -263,95 +271,4 @@ languageButton?.addEventListener('click', () => {
   currentHomeLanguage = currentHomeLanguage === 'es' ? 'en' : 'es';
   applyHomeLanguage(currentHomeLanguage);
 });
-</script><script src="assets/auth-nav.js"></script>
-<script>
-(() => {
-  const hero = document.getElementById('home-hero');
-  if (!hero) return;
-
-  const slides = Array.from(hero.querySelectorAll('.hero-slide'));
-  if (slides.length < 2) return;
-
-  const intervalMs = 7000;
-  const fadeOutMs = 1100;
-  const darkHoldMs = 350;
-  const fadeInMs = 1300;
-  let active = 0;
-  let timer = null;
-  let transitioning = false;
-
-  const imageUrls = slides.map(slide => {
-    const match = (slide.getAttribute('style') || '').match(/url\(['"]?(.*?)['"]?\)/i);
-    return match ? match[1] : null;
-  }).filter(Boolean);
-
-  const preload = url => new Promise(resolve => {
-    const img = new Image();
-    img.onload = () => {
-      if (img.decode) img.decode().catch(() => {}).finally(resolve);
-      else resolve();
-    };
-    img.onerror = resolve;
-    img.src = url;
-    if (img.complete) resolve();
-  });
-
-  slides.forEach((slide, index) => {
-    slide.classList.remove('is-active', 'is-leaving', 'is-darkening', 'is-revealing');
-    slide.style.zIndex = index === 0 ? '2' : '1';
-    if (index === 0) slide.classList.add('is-active');
-  });
-
-  const showNext = () => {
-    if (transitioning) return;
-    transitioning = true;
-
-    const previous = slides[active];
-    const nextIndex = (active + 1) % slides.length;
-    const next = slides[nextIndex];
-
-    // Phase 1: fade the current photo down to black.
-    previous.classList.remove('is-active');
-    previous.classList.add('is-darkening');
-
-    window.setTimeout(() => {
-      // Phase 2: while the hero is fully dark, swap the underlying photo.
-      previous.classList.remove('is-darkening');
-      previous.style.zIndex = '1';
-
-      next.classList.remove('is-darkening', 'is-active');
-      next.style.zIndex = '2';
-
-      window.setTimeout(() => {
-        // Phase 3: reveal the next photo from black.
-        next.classList.add('is-revealing');
-        window.setTimeout(() => {
-          next.classList.remove('is-revealing');
-          next.classList.add('is-active');
-          active = nextIndex;
-          transitioning = false;
-        }, fadeInMs + 80);
-      }, darkHoldMs);
-    }, fadeOutMs + 80);
-  };
-
-  Promise.all(imageUrls.map(preload)).then(() => {
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        timer = window.setInterval(showNext, intervalMs);
-      });
-    });
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && timer) {
-      window.clearInterval(timer);
-      timer = null;
-    } else if (!document.hidden && !timer) {
-      timer = window.setInterval(showNext, intervalMs);
-    }
-  });
-})();
-</script>
-
-</body></html>
+</script><script src="assets/auth-nav.js"></script></body></html>
