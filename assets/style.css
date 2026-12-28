@@ -371,3 +371,40 @@
   }
   .discipline-track i { flex-basis: 4px; width: 4px; height: 4px; }
 }
+
+/* HRL HOME visual refresh — alternating light/dark sections with restrained motorsport textures */
+:root{--hrl-ink:#111015;--hrl-paper:#f0eef2;--hrl-paper-2:#e5e1e9;--hrl-violet:#8053b2}
+/* Light identity section */
+body:not(.inner) .section:not(.alt){background:var(--hrl-paper);color:var(--hrl-ink);position:relative;isolation:isolate}
+body:not(.inner) .section:not(.alt)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.28;background-image:repeating-linear-gradient(135deg,transparent 0 46px,#bcb5c7 47px,transparent 48px 96px),radial-gradient(circle at 88% 22%,#bda5d5 0,transparent 25%)}
+body:not(.inner) .section:not(.alt) .kicker{color:#7950a4}
+body:not(.inner) .section:not(.alt) h2{color:#151219}
+body:not(.inner) .section:not(.alt) p{color:#5f5966}
+body:not(.inner) .section:not(.alt) .text-link{color:#71479b}
+body:not(.inner) .section:not(.alt) .identity-photo{border:0;box-shadow:18px 18px 0 #d4cbdc;position:relative}
+body:not(.inner) .section:not(.alt) .identity-photo::after{content:"HRL / BUILT TO COMPETE";position:absolute;left:0;bottom:0;padding:13px 17px;background:#17131d;color:#d7b8f2;font-size:9px;font-weight:800;letter-spacing:2px}
+/* Dark event section: subtle carbon/technical texture */
+body:not(.inner) .section.alt{position:relative;isolation:isolate;background-color:#0c0b10;background-image:radial-gradient(ellipse at 82% 10%,#56367530,transparent 36%),repeating-linear-gradient(135deg,#ffffff05 0 1px,transparent 1px 9px)}
+body:not(.inner) .section.alt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 0 58%,#8c5db40b 58% 59%,transparent 59% 100%)}
+body:not(.inner) .section.alt .event-card{background:#f0eef2;color:#17131d;border:1px solid #ffffff20;box-shadow:0 14px 35px #0005}
+body:not(.inner) .section.alt .event-card .card-body h3{color:#17131d}
+body:not(.inner) .section.alt .event-card .card-body p{color:#625b68}
+body:not(.inner) .section.alt .event-card .meta{color:#7950a4}
+body:not(.inner) .section.alt .event-card .text-link{color:#71479b}
+/* Driver roster returns to a bright editorial layout */
+body:not(.inner) .section:not(.alt) .driver-card{display:block;background:#fff;color:#17131d;border:1px solid #d4ceda;box-shadow:0 12px 30px #21142a12;overflow:hidden;transition:transform .25s,box-shadow .25s}
+body:not(.inner) .section:not(.alt) .driver-card:hover{transform:translateY(-6px);box-shadow:0 20px 38px #21142a22}
+body:not(.inner) .section:not(.alt) .driver-info{background:#fff;border-top:3px solid #8e62c7}
+body:not(.inner) .section:not(.alt) .driver-info h3{color:#17131d}
+body:not(.inner) .section:not(.alt) .driver-info p{color:#6d6574}
+body:not(.inner) .section:not(.alt) .driver-photo{background-color:#21182b}
+/* Last feature panels: dark technical texture with purple lighting */
+body:not(.inner) .section.alt:last-of-type{background-color:#100d14;background-image:radial-gradient(ellipse at 20% 20%,#70469a36,transparent 38%),repeating-linear-gradient(135deg,#ffffff08 0 1px,transparent 1px 12px)}
+body:not(.inner) .feature-panel{position:relative;overflow:hidden;background:linear-gradient(135deg,#21172b,#100e14 72%);border:1px solid #5a426e;box-shadow:0 18px 45px #0005}
+body:not(.inner) .feature-panel::after{content:"";position:absolute;width:220px;height:220px;right:-100px;top:-105px;border:1px solid #b38ae833;transform:rotate(35deg);box-shadow:0 0 0 18px #b38ae80a,0 0 0 38px #b38ae806;pointer-events:none}
+body:not(.inner) .feature-panel h2{color:#fff}
+/* Discipline strip becomes a clean transition between hero and page */
+body:not(.inner) .discipline-strip{background:#efedf1;color:#17131d;border-color:#d9d3df}
+body:not(.inner) .discipline-track span{color:#29232f}
+body:not(.inner) .discipline-track i{background:#8e62c7}
+@media(max-width:760px){body:not(.inner) .section:not(.alt) .identity-photo{box-shadow:9px 9px 0 #d4cbdc}}
