@@ -10,16 +10,6 @@
     <div class="hero-slide" style="background-image:url('assets/hero-indycar.webp')"></div>
     <div class="hero-slide" style="background-image:url('assets/hero-hypercar.webp')"></div>
   </div>
-  <div class="hero-category" aria-live="polite"><span class="hero-category-mark"></span><span id="hero-category-name">FORMULA 1</span><small>SIM RACING</small></div>
-  <div class="hero-carousel-controls" aria-label="Choose racing category">
-    <button type="button" class="hero-arrow hero-prev" aria-label="Previous category">‹</button>
-    <div class="hero-dots">
-      <button type="button" class="hero-dot is-active" aria-label="Show Formula 1" aria-current="true"></button>
-      <button type="button" class="hero-dot" aria-label="Show GT3"></button>
-      <button type="button" class="hero-dot" aria-label="Show LMP2"></button>
-      <button type="button" class="hero-dot" aria-label="Show IndyCar"></button>
-      <button type="button" class="hero-dot" aria-label="Show Hypercar"></button>
-    </div>
     <button type="button" class="hero-arrow hero-next" aria-label="Next category">›</button>
   </div>
   <div class="wrap hero-content"><div class="eyebrow">SIM RACING ORGANIZATION · EST. HRL</div><h1>BUILT TO<br><span>COMPETE.</span></h1><p>Driven by performance. United by competition. Discover the team, the championships and the people behind HRL.</p><div class="actions"><a class="btn" href="team.html">MEET THE TEAM</a><a class="btn outline" href="competitions.html">EXPLORE COMPETITIONS</a></div></div></section>
@@ -279,34 +269,14 @@ languageButton?.addEventListener('click', () => {
   const hero = document.getElementById('home-hero');
   if (!hero) return;
   const slides = [...hero.querySelectorAll('.hero-slide')];
-  const dots = [...hero.querySelectorAll('.hero-dot')];
-  const name = document.getElementById('hero-category-name');
-  const labels = ['FORMULA 1', 'GT3', 'LMP2', 'INDYCAR', 'HYPERCAR'];
-  let active = 0, timer;
-  const show = (index) => {
-    active = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => slide.classList.toggle('is-active', i === active));
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('is-active', i === active);
-      if (i === active) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
-    });
-    if (name) name.textContent = labels[active];
-  };
-  const stop = () => clearInterval(timer);
-  const start = () => {
-    stop();
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(active + 1), 6500);
-  };
-  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
-  hero.querySelector('.hero-prev')?.addEventListener('click', () => { show(active - 1); start(); });
-  hero.querySelector('.hero-next')?.addEventListener('click', () => { show(active + 1); start(); });
-  hero.addEventListener('mouseenter', stop);
-  hero.addEventListener('mouseleave', start);
-  hero.addEventListener('focusin', stop);
-  hero.addEventListener('focusout', start);
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-  start();
-})();
+  if (slides.length < 2) return;
+  let active = 0;
+  window.setInterval(() => {
+    slides[active].classList.remove('is-active');
+    active = (active + 1) % slides.length;
+    slides[active].classList.add('is-active');
+  }, 6000);
+})();;
 </script>
 
 </body></html>

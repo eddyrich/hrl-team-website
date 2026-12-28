@@ -437,3 +437,10 @@ body:not(.inner) .discipline-track i{background:#8e62c7}
  .hero-dots { gap:9px; }
 }
 @media(prefers-reduced-motion:reduce) { .hero-slide { transition:none; transform:none; } }
+
+/* Clean hero carousel: automatic crossfade without visible controls. */
+.hero-slides { position:absolute; inset:0; overflow:hidden; }
+.hero-slide { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity 1.15s ease-in-out; will-change:opacity; }
+.hero-slide.is-active { opacity:1; }
+.hero-category, .hero-carousel-controls { display:none !important; }
+@media (prefers-reduced-motion: reduce) { .hero-slide { transition:none; } }
