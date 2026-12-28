@@ -1,38 +1,206 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090c">
-<title>SETUP CENTER | HRL TEAM</title><link rel="stylesheet" href="assets/style.css">
-<style>
-.sc-intro{max-width:760px}.sc-toolbar{display:grid;grid-template-columns:1.5fr repeat(4,minmax(130px,1fr));gap:10px;margin:26px 0 18px}.sc-control{width:100%;background:#0b0a0e;color:#eee;border:1px solid var(--line);padding:12px;font:inherit;font-size:11px;min-height:43px}.sc-control:focus{outline:1px solid #a879d4;border-color:#a879d4}.sc-statusline{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:18px 0;color:var(--muted);font-size:10px;letter-spacing:1px}.sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.sc-card{background:var(--panel);border:1px solid var(--line);padding:20px;min-width:0;transition:border-color .2s}.sc-card:hover{border-color:#7650a2}.sc-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.sc-level{font-size:9px;font-weight:900;letter-spacing:1.3px;color:#d4b5f0;border:1px solid #59436c;padding:6px 8px}.sc-version{font-size:10px;color:var(--muted)}.sc-card h2{font:800 27px/.98 'Barlow Condensed',sans-serif;letter-spacing:.3px;margin:18px 0 8px;overflow-wrap:anywhere}.sc-config{color:#c7b4d5;font-size:11px;line-height:1.7}.sc-meta{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.sc-tag{font-size:9px;letter-spacing:.8px;padding:6px 8px;background:#211a29;border:1px solid #382b45;color:#d5c3e2}.sc-description{color:var(--muted);font-size:11px;line-height:1.7;min-height:36px;margin:12px 0 16px}.sc-details{border-top:1px solid var(--line);padding-top:13px}.sc-details summary{list-style:none;cursor:pointer;color:#c7a5e8;font-size:10px;font-weight:900;letter-spacing:1.2px;display:flex;justify-content:space-between;align-items:center}.sc-details summary::-webkit-details-marker{display:none}.sc-details summary:after{content:'+';font-size:17px}.sc-details[open] summary:after{content:'−'}.sc-section{margin-top:16px}.sc-section h3{font:700 17px 'Barlow Condensed',sans-serif;letter-spacing:.7px;margin:0 0 8px;color:#eee}.sc-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sc-value{background:#0c0a10;border:1px solid #28222f;padding:9px 10px;min-width:0}.sc-value small{display:block;color:var(--muted);font-size:9px;letter-spacing:.7px;margin-bottom:5px}.sc-value b{display:block;color:#eee;font:600 12px/1.45 Consolas,monospace;overflow-wrap:anywhere}.sc-empty{padding:38px 20px;text-align:center;border:1px dashed var(--line);color:var(--muted);font-size:12px;line-height:1.8}.sc-message{padding:18px;border-left:2px solid #a879d4;background:#17121d;color:#ddd;font-size:12px;line-height:1.7}.sc-count{color:#c5a2e7;font-weight:800}.sc-hint{font-size:10px;color:var(--muted);line-height:1.7;margin-top:18px}
-@media(max-width:900px){.sc-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-search{grid-column:1/-1}}
-@media(max-width:650px){.sc-grid{grid-template-columns:1fr}.sc-toolbar{grid-template-columns:1fr 1fr}.sc-search{grid-column:1/-1}.sc-statusline{align-items:flex-start;flex-direction:column}.sc-values{grid-template-columns:1fr 1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <title>SETUP CENTER | HRL TEAM</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* SETUP CENTER — public information page only. */
+    .setups-page{--sc-purple:#7650a2;--sc-paper:#f0eef2;--sc-ink:#17141b}
+    .setups-page .site-header{position:sticky;background:#0c0b10;border-bottom:1px solid #ffffff18}
+    .setups-page .page-hero{position:relative;overflow:hidden;padding:142px 0 88px;background-color:#0c0b10;background-image:repeating-linear-gradient(125deg,#ffffff05 0 1px,transparent 1px 8px),radial-gradient(ellipse at 78% 12%,#49305f 0%,#21182a 34%,#0c0b10 76%),radial-gradient(ellipse at 12% 88%,#38234255,transparent 48%);border-bottom:0}
+    .setups-page .page-hero:after{content:"SETUP";position:absolute;right:max(2vw,calc((100vw - 1240px)/2));bottom:-.22em;font:900 clamp(130px,23vw,320px)/.8 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.07em;color:#ffffff08;pointer-events:none}
+    .setups-page .page-hero .wrap{position:relative;z-index:1}
+    .setups-page .eyebrow{color:#c5a4e7}
+    .setups-page .page-title{font-size:clamp(68px,10vw,122px);line-height:.82;letter-spacing:-.035em;margin:22px 0 25px;max-width:900px}
+    .setups-page .lead{max-width:650px;font-size:15px;line-height:1.85;color:#d0c9d7}
+    .setups-page .hero-index{display:flex;align-items:center;gap:13px;margin-top:34px;color:#b9afc4;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .setups-page .hero-index:before{content:"";width:42px;height:2px;background:#a77bdc}
+    .setups-page .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .setups-page .sc-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 19px;background:#7650a2;color:#fff;border:1px solid #916bb9;font-size:10px;font-weight:900;letter-spacing:1.2px;text-decoration:none;transition:.2s}
+    .setups-page .sc-button:hover{background:#8b65b3;transform:translateY(-2px)}
+    .setups-page .sc-button.outline{background:transparent;border-color:#ffffff55;color:#eee}
+    .setups-page .sc-button.outline:hover{background:#ffffff10}
+    .setups-page .sc-section{padding:88px 0}
+    .setups-page .sc-section.light{background:var(--sc-paper);color:var(--sc-ink)}
+    .setups-page .sc-section.dark{background-color:#0e0d12;background-image:radial-gradient(ellipse at 88% 18%,#4a315b55,transparent 48%),radial-gradient(ellipse at 8% 90%,#ffffff08,transparent 42%);color:#fff;border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d}
+    .setups-page .sc-section.soft{background-color:#e9e5ed;background-image:radial-gradient(#4b365b15 .7px,transparent .7px);background-size:10px 10px;color:#17141b}
+    .setups-page .sc-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+    .setups-page .kicker{font-size:9px;font-weight:900;letter-spacing:1.8px;color:#7650a2}
+    .setups-page .dark .kicker{color:#bd99e3}
+    .setups-page .sc-head h2,.setups-page .sc-feature-copy h2,.setups-page .sc-access-copy h2{font-size:clamp(43px,6vw,70px);line-height:.9;letter-spacing:-.02em;margin:11px 0 14px}
+    .setups-page .sc-head p{max-width:560px;font-size:13px;line-height:1.85;margin:0;color:#6e6875}
+    .setups-page .dark .sc-head p{color:#aaa3b1}
+    .setups-page .sc-feature-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
+    .setups-page .sc-feature-copy{padding:36px 34px;background:#fff;border:1px solid #dcd7e1;position:relative;overflow:hidden}
+    .setups-page .sc-feature-copy:after{content:"01";position:absolute;right:16px;top:2px;font:900 150px/.9 'Barlow Condensed',Impact,sans-serif;color:#7650a20b}
+    .setups-page .sc-feature-copy h2{position:relative;z-index:1;color:#17141b}
+    .setups-page .sc-feature-copy p{position:relative;z-index:1;color:#6e6875;font-size:13px;line-height:1.9;max-width:570px}
+    .setups-page .sc-feature-visual{min-height:350px;position:relative;overflow:hidden;background:linear-gradient(145deg,#30223d,#100e14 65%);border:1px solid #3a2b49;display:flex;align-items:center;justify-content:center}
+    .setups-page .sc-feature-visual:before{content:"";position:absolute;width:72%;aspect-ratio:1;border:1px solid #ffffff24;transform:rotate(45deg)}
+    .setups-page .sc-feature-visual:after{content:"";position:absolute;width:130%;height:1px;background:#b68bdc66;transform:rotate(-28deg);box-shadow:0 0 26px #a879d4}
+    .setups-page .sc-visual-mark{position:relative;z-index:1;text-align:center}
+    .setups-page .sc-visual-mark strong{display:block;font:900 clamp(90px,14vw,170px)/.8 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.06em;color:#ffffffed}
+    .setups-page .sc-visual-mark span{display:block;margin-top:18px;font-size:9px;letter-spacing:3px;color:#c5a4e7}
+    .setups-page .sc-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+    .setups-page .sc-principle{padding:22px 20px;border:1px solid #d8d2de;background:#f8f7f9;min-height:178px}
+    .setups-page .sc-principle small{color:#7650a2;font-size:9px;font-weight:900;letter-spacing:1.5px}
+    .setups-page .sc-principle h3{font:800 28px/.95 'Barlow Condensed',Impact,sans-serif;margin:22px 0 9px;color:#17141b}
+    .setups-page .sc-principle p{font-size:11px;line-height:1.75;color:#716a78;margin:0}
+    .setups-page .sc-tool-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center}
+    .setups-page .sc-tool-number{font:900 clamp(150px,24vw,270px)/.75 'Barlow Condensed',Impact,sans-serif;color:#ffffff0b;letter-spacing:-.08em}
+    .setups-page .sc-tool-copy p{max-width:630px;color:#bcb5c5;font-size:13px;line-height:1.9}
+    .setups-page .sc-tool-points{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
+    .setups-page .sc-tool-point{padding:16px;border:1px solid #ffffff20;background:#ffffff06}
+    .setups-page .sc-tool-point b{display:block;color:#fff;font:700 22px 'Barlow Condensed',Impact,sans-serif;margin-bottom:5px}
+    .setups-page .sc-tool-point span{font-size:10px;line-height:1.65;color:#aaa2b2}
+    .setups-page .sc-access-layout{display:grid;grid-template-columns:1fr .9fr;gap:30px;align-items:center}
+    .setups-page .sc-access-copy p{max-width:620px;color:#6e6875;font-size:13px;line-height:1.9}
+    .setups-page .sc-access-panel{background:#fff;border:1px solid #d8d2de;padding:26px;box-shadow:0 16px 38px #21152b0b}
+    .setups-page .sc-access-panel .panel-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e4dfe8;padding-bottom:15px;margin-bottom:17px}
+    .setups-page .sc-access-panel .panel-top b{font:800 22px 'Barlow Condensed',Impact,sans-serif;color:#17141b}
+    .setups-page .sc-access-panel .panel-top span{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#7650a2}
+    .setups-page .sc-access-step{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #eeeaf1}
+    .setups-page .sc-access-step:last-child{border:0}
+    .setups-page .sc-access-step em{width:30px;height:30px;display:grid;place-items:center;background:#f0eaf5;color:#7650a2;font-style:normal;font-size:11px;font-weight:900}
+    .setups-page .sc-access-step b{display:block;font-size:11px;color:#201b26;margin-bottom:4px}
+    .setups-page .sc-access-step span{display:block;color:#77717d;font-size:10px;line-height:1.65}
+    .setups-page .sc-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+    .setups-page .sc-level{padding:17px 16px;background:#fff;border:1px solid #dcd7e1}
+    .setups-page .sc-level b{display:block;font:800 25px 'Barlow Condensed',Impact,sans-serif;color:#7650a2;margin-bottom:7px}
+    .setups-page .sc-level span{display:block;color:#6e6875;font-size:10px;line-height:1.65}
+    .setups-page .sc-final{padding:78px 0;background-color:#17121d;background-image:repeating-linear-gradient(135deg,#ffffff05 0 1px,transparent 1px 9px),radial-gradient(ellipse at 80% 50%,#54366c66,transparent 52%);color:#fff;text-align:center}
+    .setups-page .sc-final h2{font-size:clamp(48px,7vw,82px);line-height:.88;margin:12px 0 17px}
+    .setups-page .sc-final p{max-width:560px;margin:0 auto;color:#c3bacd;font-size:13px;line-height:1.8}
+    .setups-page .sc-final .hero-actions{justify-content:center}
+    .setups-page .site-footer{background:#0b0a0e}
+    .setups-page .lang{min-width:76px;border-color:#71568a;background:#21182a;font-weight:800}
+    .setups-page .lang:hover{background:#382748}
+    @media(max-width:900px){.setups-page .sc-feature-grid,.setups-page .sc-tool-layout,.setups-page .sc-access-layout{grid-template-columns:1fr;gap:22px}.setups-page .sc-tool-number{font-size:130px}.setups-page .sc-section{padding:72px 0}}
+    @media(max-width:650px){.setups-page .page-hero{padding:122px 0 64px}.setups-page .page-title{font-size:76px}.setups-page .sc-section{padding:62px 0}.setups-page .sc-head{display:block}.setups-page .sc-principles,.setups-page .sc-levels{grid-template-columns:1fr}.setups-page .sc-feature-copy{padding:27px 23px}.setups-page .sc-feature-visual{min-height:240px}.setups-page .sc-tool-points{grid-template-columns:1fr 1fr}.setups-page .sc-final{padding:62px 0}}
+  </style>
 </head>
-<body class="inner">
-<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a><nav class="navlinks" id="nav"><a href="index.html">HOME</a><a href="team.html">TEAM</a><a href="setups.html">SETUP CENTER</a><a href="competitions.html">COMPETITIONS</a><a href="calendar.html">CALENDAR</a><a href="results.html">RESULTS</a><a href="about.html">ABOUT HRL</a></nav><div class="navright"><div class="auth-nav" id="auth-nav"><a class="login-link" href="login.html">LOGIN</a></div><button class="lang" id="lang">ES / EN</button><button class="menu-btn" id="menu" aria-label="Abrir menú">☰</button></div></div></header>
-<div class="page-hero"><div class="wrap"><div class="eyebrow">HRL TEAM / PERFORMANCE DATABASE</div><h1 class="page-title">SETUP<br>CENTER.</h1><p class="lead sc-intro">Consulta los setups publicados por HRL para cada simulador, circuito y auto. Las referencias disponibles dependen de tu nivel como piloto.</p></div></div>
-<main class="page-content"><div class="wrap">
-<div class="kicker">SETUP LIBRARY / READ ONLY</div>
-<div class="sc-toolbar"><input class="sc-control sc-search" id="sc-search" type="search" placeholder="Buscar setup, juego, circuito o auto..."><select class="sc-control" id="sc-game"><option value="">Todos los juegos</option></select><select class="sc-control" id="sc-track"><option value="">Todos los circuitos</option></select><select class="sc-control" id="sc-car"><option value="">Todos los autos</option></select><select class="sc-control" id="sc-weather"><option value="">Todo clima</option><option value="dry">Seco</option><option value="rain">Lluvia</option></select><select class="sc-control" id="sc-session"><option value="">Toda sesión</option><option value="race">Carrera</option><option value="qualifying">Clasificación</option></select></div>
-<div class="sc-statusline"><span id="sc-level">NIVEL: —</span><span><b class="sc-count" id="sc-count">—</b> SETUPS DISPONIBLES</span></div>
-<div id="sc-message" class="sc-message">Cargando biblioteca de setups...</div><div class="sc-grid" id="sc-grid" hidden></div>
-<p class="sc-hint">Las configuraciones de esta sección son únicamente de consulta. La creación y administración de setups se realiza desde el panel de administración.</p>
-</div></main>
-<footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="brand"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></div><div class="footer-links"><a href="team.html">TEAM</a><a href="setups.html">SETUP CENTER</a><a href="competitions.html">COMPETITIONS</a><a href="calendar.html">CALENDAR</a><a href="results.html">RESULTS</a><a href="about.html">ABOUT</a></div></div><div class="copyright">© 2026 HRL TEAM · BUILT TO COMPETE. <span style="float:right">SIM RACING ORGANIZATION</span></div></div></footer>
+<body class="inner setups-page">
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a>
+    <nav class="navlinks" id="nav" aria-label="Main navigation">
+      <a href="index.html" data-i18n="navHome">HOME</a><a href="team.html" data-i18n="navTeam">TEAM</a><a href="setups.html" data-i18n="navSetups">SETUP CENTER</a><a href="competitions.html" data-i18n="navCompetitions">COMPETITIONS</a><a href="calendar.html" data-i18n="navCalendar">CALENDAR</a><a href="results.html" data-i18n="navResults">RESULTS</a>
+    </nav>
+    <div class="navright"><div class="auth-nav" id="auth-nav"><a class="login-link" href="login.html" data-i18n="login">LOGIN</a></div><button class="lang" id="lang" type="button" aria-label="Change language">ES / EN</button><button class="menu-btn" id="menu" type="button" aria-label="Open menu">☰</button></div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">HRL TEAM / PERFORMANCE ENGINEERING</div>
+    <h1 class="page-title">BUILT FOR<br>PERFORMANCE.</h1>
+    <p class="lead" data-i18n="heroLead">Cada setup es parte de nuestro trabajo de preparación: una herramienta para encontrar confianza, consistencia y rendimiento en pista.</p>
+    <div class="hero-index" data-i18n="heroIndex">ENGINEERED WITH PURPOSE · DEVELOPED TO COMPETE</div>
+    <div class="hero-actions"><a class="sc-button" href="dashboard-setups.html" data-i18n="heroCta">ACCESS YOUR SETUPS</a><a class="sc-button outline" href="#our-approach" data-i18n="heroSecondary">DISCOVER OUR APPROACH</a></div>
+  </div>
+</section>
+
+<main>
+  <section class="sc-section light" id="our-approach">
+    <div class="wrap">
+      <div class="sc-head"><div><div class="kicker">01 / OUR APPROACH</div><h2>MORE THAN<br>A SETUP.</h2><p data-i18n="approachIntro">No buscamos únicamente una vuelta rápida. Trabajamos para que cada piloto tenga una base clara, competitiva y confiable para afrontar cada circuito.</p></div></div>
+      <div class="sc-feature-grid">
+        <article class="sc-feature-copy"><div class="kicker">HRL PERFORMANCE METHOD</div><h2>CONFIDENCE<br>THROUGH<br>CONSISTENCY.</h2><p data-i18n="approachCopy">Un buen setup debe ayudar al piloto a entender el comportamiento del auto, aprovechar sus fortalezas y mantener el control durante toda la sesión. La velocidad importa, pero también la estabilidad y la repetibilidad.</p></article>
+        <div class="sc-feature-visual" aria-label="HRL performance engineering visual"><div class="sc-visual-mark"><strong>HRL</strong><span>SETUP DEVELOPMENT / 01</span></div></div>
+      </div>
+      <div class="sc-principles">
+        <article class="sc-principle"><small>01 / BALANCE</small><h3 data-i18n="balanceTitle">BALANCE</h3><p data-i18n="balanceCopy">Una plataforma estable y predecible que permita al piloto atacar con confianza.</p></article>
+        <article class="sc-principle"><small>02 / CONTROL</small><h3 data-i18n="controlTitle">CONTROL</h3><p data-i18n="controlCopy">Respuestas claras del auto para gestionar frenada, tracción y cambios de dirección.</p></article>
+        <article class="sc-principle"><small>03 / CONSISTENCY</small><h3 data-i18n="consistencyTitle">CONSISTENCY</h3><p data-i18n="consistencyCopy">Un comportamiento repetible que ayude a sostener el ritmo vuelta tras vuelta.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section dark">
+    <div class="wrap sc-tool-layout">
+      <div class="sc-tool-number" aria-hidden="true">02</div>
+      <div class="sc-tool-copy"><div class="kicker">02 / THE HRL TOOL</div><h2>ONE PLACE.<br>YOUR SETUPS.</h2><p data-i18n="toolCopy">Desarrollamos una herramienta interna para que nuestros pilotos puedan consultar sus configuraciones de forma organizada. La información se estructura por simulador, circuito, auto, condiciones y nivel de acceso.</p>
+        <div class="sc-tool-points">
+          <div class="sc-tool-point"><b data-i18n="toolPointOne">ORGANIZED</b><span data-i18n="toolPointOneCopy">Encuentra configuraciones mediante una estructura clara y fácil de consultar.</span></div>
+          <div class="sc-tool-point"><b data-i18n="toolPointTwo">UP TO DATE</b><span data-i18n="toolPointTwoCopy">Consulta las versiones que HRL haya publicado para sus pilotos.</span></div>
+          <div class="sc-tool-point"><b data-i18n="toolPointThree">PERSONAL ACCESS</b><span data-i18n="toolPointThreeCopy">El acceso depende de la cuenta y los permisos asignados al piloto.</span></div>
+          <div class="sc-tool-point"><b data-i18n="toolPointFour">TEAM RESOURCE</b><span data-i18n="toolPointFourCopy">Una herramienta de trabajo interna, creada alrededor de las necesidades de HRL.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-section soft">
+    <div class="wrap">
+      <div class="sc-head"><div><div class="kicker">03 / PILOT ACCESS</div><h2>EXCLUSIVE FOR<br>HRL DRIVERS.</h2><p data-i18n="accessIntro">La biblioteca de setups no es pública. Cada piloto accede desde su cuenta y consulta únicamente las configuraciones habilitadas para su nivel.</p></div></div>
+      <div class="sc-access-layout">
+        <div class="sc-access-copy"><h2>YOUR LEVEL.<br>YOUR ACCESS.</h2><p data-i18n="accessCopy">El acceso está vinculado al perfil del piloto dentro de HRL. Así mantenemos una biblioteca ordenada y alineada con la estructura competitiva del equipo.</p>
+          <div class="sc-levels">
+            <div class="sc-level"><b>ACADEMIA</b><span data-i18n="academiaAccess">Acceso a los setups de Academia.</span></div>
+            <div class="sc-level"><b>APEX</b><span data-i18n="apexAccess">Acceso a los setups de Academia y Apex.</span></div>
+            <div class="sc-level"><b>REDLINE</b><span data-i18n="redlineAccess">Acceso a los setups de Academia, Apex y Redline.</span></div>
+          </div>
+        </div>
+        <aside class="sc-access-panel">
+          <div class="panel-top"><b>DRIVER ACCESS</b><span>HRL / PRIVATE</span></div>
+          <div class="sc-access-step"><em>01</em><div><b data-i18n="stepOneTitle">Sign in with Discord</b><span data-i18n="stepOneCopy">Ingresa con la cuenta vinculada a tu perfil de piloto HRL.</span></div></div>
+          <div class="sc-access-step"><em>02</em><div><b data-i18n="stepTwoTitle">Open your dashboard</b><span data-i18n="stepTwoCopy">Entra al espacio privado de consulta de setups.</span></div></div>
+          <div class="sc-access-step"><em>03</em><div><b data-i18n="stepThreeTitle">Find your configuration</b><span data-i18n="stepThreeCopy">Consulta las opciones disponibles según tu nivel.</span></div></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc-final">
+    <div class="wrap"><div class="kicker" style="color:#c5a4e7">04 / READY TO DRIVE</div><h2>YOUR NEXT LAP<br>STARTS HERE.</h2><p data-i18n="finalCopy">Piloto HRL: ingresa a tu dashboard para consultar las configuraciones disponibles para ti.</p><div class="hero-actions"><a class="sc-button" href="dashboard-setups.html" data-i18n="finalCta">GO TO SETUP DASHBOARD</a></div></div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="brand"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></div><div class="footer-links"><a href="team.html" data-i18n="navTeam">TEAM</a><a href="setups.html" data-i18n="navSetups">SETUP CENTER</a><a href="competitions.html" data-i18n="navCompetitions">COMPETITIONS</a><a href="calendar.html" data-i18n="navCalendar">CALENDAR</a><a href="results.html" data-i18n="navResults">RESULTS</a></div></div><div class="copyright">© 2026 HRL TEAM · BUILT TO COMPETE. <span style="float:right">SIM RACING ORGANIZATION</span></div></div></footer>
+
 <script>
-(()=>{
-const API='https://hrl-team-api.eduardoeddyyrich.workers.dev',token=sessionStorage.getItem('hrl_session'),$=id=>document.getElementById(id);let setups=[];
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pretty=v=>({dry:'SECO',rain:'LLUVIA',race:'CARRERA',qualifying:'CLASIFICACIÓN',academia:'ACADEMIA',apex:'APEX',redline:'REDLINE'}[String(v||'').toLowerCase()]||String(v||'').toUpperCase());
-function options(id,values,label){const el=$(id),current=el.value;el.innerHTML=`<option value="">${label}</option>`+[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');el.value=current}
-function technicalSections(x){const cfg=x.configuration_json||{},sections=Array.isArray(cfg.sections)?cfg.sections:[];if(!sections.length)return '<div class="sc-message">Este setup no contiene secciones técnicas para mostrar.</div>';return sections.map(section=>{const fields=Array.isArray(section.fields)?section.fields:[];const values=fields.map(field=>{let value=field.value;if(value===undefined)value=field.values!==undefined?field.values:field.options;if(value!==null&&typeof value==='object')value=JSON.stringify(value);return `<div class="sc-value"><small>${esc(field.label||field.name||'VALOR')}</small><b>${esc(value??'—')}</b></div>`}).join('');return `<section class="sc-section"><h3>${esc(section.name||section.title||'CONFIGURACIÓN')}</h3>${values?`<div class="sc-values">${values}</div>`:'<div class="sc-message">Sin valores registrados en esta sección.</div>'}</section>`}).join('')}
-function card(x){return `<article class="sc-card"><div class="sc-card-top"><span class="sc-level">${esc(pretty(x.pilot_level))}</span><span class="sc-version">VERSIÓN ${esc(x.setup_version||'1.0')}</span></div><h2>${esc(x.title)}</h2><div class="sc-config">${esc(x.game_name)} <span> / </span> ${esc(x.track_name)} <span> / </span> ${esc(x.car_name||'Sin auto asignado')}</div><div class="sc-meta"><span class="sc-tag">${esc(pretty(x.weather_type))}</span><span class="sc-tag">${esc(pretty(x.session_type))}</span><span class="sc-tag">${esc(x.format||'SETUP')}</span></div><p class="sc-description">${esc(x.description||'Configuración técnica publicada por HRL TEAM.')}</p><details class="sc-details"><summary>VER CONFIGURACIÓN TÉCNICA</summary>${technicalSections(x)}</details></article>`}
-function render(){const q=$('sc-search').value.trim().toLowerCase(),game=$('sc-game').value,track=$('sc-track').value,car=$('sc-car').value,weather=$('sc-weather').value,session=$('sc-session').value;const rows=setups.filter(x=>(!q||[x.title,x.game_name,x.track_name,x.car_name,x.description,x.format,x.pilot_level].some(v=>String(v||'').toLowerCase().includes(q)))&&(!game||x.game_name===game)&&(!track||x.track_name===track)&&(!car||x.car_name===car)&&(!weather||x.weather_type===weather)&&(!session||x.session_type===session));$('sc-count').textContent=rows.length;$('sc-grid').innerHTML=rows.map(card).join('');$('sc-grid').hidden=!rows.length;$('sc-message').hidden=!!rows.length;if(!rows.length){$('sc-message').hidden=false;$('sc-message').textContent=setups.length?'No hay setups que coincidan con esos filtros.':'Todavía no hay setups publicados disponibles para tu nivel.'}}
-async function init(){if(!token){$('sc-message').textContent='Inicia sesión con Discord para consultar los setups disponibles para tu nivel.';const a=document.createElement('a');a.href='login.html';a.textContent=' INICIAR SESIÓN';a.style.color='#c7a5e8';$('sc-message').append(a);return}try{const r=await fetch(`${API}/setups`,{headers:{Authorization:`Bearer ${token}`,'Cache-Control':'no-cache','Pragma':'no-cache'},cache:'no-store'}),d=await r.json();if(!r.ok||!d.success)throw Error(d.error||'No fue posible cargar los setups.');setups=d.setups||[];$('sc-level').textContent='TU NIVEL: '+pretty(d.pilot_level);options('sc-game',setups.map(x=>x.game_name),'Todos los juegos');options('sc-track',setups.map(x=>x.track_name),'Todos los circuitos');options('sc-car',setups.map(x=>x.car_name),'Todos los autos');$('sc-message').hidden=true;render()}catch(e){$('sc-message').textContent=e.message+(rLogin(e.message)?'':' Si tu sesión venció, vuelve a iniciar sesión.');if(/sesión|inicia sesión/i.test(e.message)){const a=document.createElement('a');a.href='login.html';a.textContent=' INICIAR SESIÓN';a.style.color='#c7a5e8';$('sc-message').append(a)}}}
-function rLogin(s){return /perfil de piloto|nivel de piloto/i.test(s)}
-['sc-search','sc-game','sc-track','sc-car','sc-weather','sc-session'].forEach(id=>$(id).addEventListener(id==='sc-search'?'input':'change',render));
-const nav=$('nav');$('menu')?.addEventListener('click',()=>nav.classList.toggle('open'));const file=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.navlinks a').forEach(a=>{if(a.getAttribute('href')===file)a.classList.add('active')});$('lang')?.addEventListener('click',e=>{const b=e.currentTarget;b.textContent=b.textContent==='ES / EN'?'EN / ES':'ES / EN'});init();
+(() => {
+  const nav=document.getElementById('nav'),menu=document.getElementById('menu'),langButton=document.getElementById('lang');
+  const file=location.pathname.split('/').pop()||'index.html';
+  document.querySelectorAll('.navlinks a').forEach(a=>{if(a.getAttribute('href')===file)a.classList.add('active')});
+  menu?.addEventListener('click',()=>nav?.classList.toggle('open'));
+  const translations={
+    es:{
+      navHome:'INICIO',navTeam:'EQUIPO',navSetups:'CENTRO DE SETUPS',navCompetitions:'COMPETICIONES',navCalendar:'CALENDARIO',navResults:'RESULTADOS',login:'INICIAR SESIÓN',
+      heroLead:'Cada setup es parte de nuestro trabajo de preparación: una herramienta para encontrar confianza, consistencia y rendimiento en pista.',heroIndex:'INGENIERÍA CON PROPÓSITO · DESARROLLADOS PARA COMPETIR',heroCta:'ACCEDER A MIS SETUPS',heroSecondary:'CONOCE NUESTRO ENFOQUE',
+      approachIntro:'No buscamos únicamente una vuelta rápida. Trabajamos para que cada piloto tenga una base clara, competitiva y confiable para afrontar cada circuito.',approachCopy:'Un buen setup debe ayudar al piloto a entender el comportamiento del auto, aprovechar sus fortalezas y mantener el control durante toda la sesión. La velocidad importa, pero también la estabilidad y la repetibilidad.',
+      balanceTitle:'EQUILIBRIO',balanceCopy:'Una plataforma estable y predecible que permita al piloto atacar con confianza.',controlTitle:'CONTROL',controlCopy:'Respuestas claras del auto para gestionar frenada, tracción y cambios de dirección.',consistencyTitle:'CONSISTENCIA',consistencyCopy:'Un comportamiento repetible que ayude a sostener el ritmo vuelta tras vuelta.',
+      toolCopy:'Desarrollamos una herramienta interna para que nuestros pilotos puedan consultar sus configuraciones de forma organizada. La información se estructura por simulador, circuito, auto, condiciones y nivel de acceso.',toolPointOne:'ORGANIZADOS',toolPointOneCopy:'Encuentra configuraciones mediante una estructura clara y fácil de consultar.',toolPointTwo:'ACTUALIZADOS',toolPointTwoCopy:'Consulta las versiones que HRL haya publicado para sus pilotos.',toolPointThree:'ACCESO PERSONAL',toolPointThreeCopy:'El acceso depende de la cuenta y los permisos asignados al piloto.',toolPointFour:'RECURSO DEL EQUIPO',toolPointFourCopy:'Una herramienta de trabajo interna, creada alrededor de las necesidades de HRL.',
+      accessIntro:'La biblioteca de setups no es pública. Cada piloto accede desde su cuenta y consulta únicamente las configuraciones habilitadas para su nivel.',accessCopy:'El acceso está vinculado al perfil del piloto dentro de HRL. Así mantenemos una biblioteca ordenada y alineada con la estructura competitiva del equipo.',academiaAccess:'Acceso a los setups de Academia.',apexAccess:'Acceso a los setups de Academia y Apex.',redlineAccess:'Acceso a los setups de Academia, Apex y Redline.',
+      stepOneTitle:'Inicia sesión con Discord',stepOneCopy:'Ingresa con la cuenta vinculada a tu perfil de piloto HRL.',stepTwoTitle:'Abre tu dashboard',stepTwoCopy:'Entra al espacio privado de consulta de setups.',stepThreeTitle:'Encuentra tu configuración',stepThreeCopy:'Consulta las opciones disponibles según tu nivel.',finalCopy:'Piloto HRL: ingresa a tu dashboard para consultar las configuraciones disponibles para ti.',finalCta:'IR AL DASHBOARD DE SETUPS'
+    },
+    en:{
+      navHome:'HOME',navTeam:'TEAM',navSetups:'SETUP CENTER',navCompetitions:'COMPETITIONS',navCalendar:'CALENDAR',navResults:'RESULTS',login:'LOGIN',
+      heroLead:'Every setup is part of our preparation process: a tool to build confidence, consistency and performance on track.',heroIndex:'ENGINEERED WITH PURPOSE · DEVELOPED TO COMPETE',heroCta:'ACCESS YOUR SETUPS',heroSecondary:'DISCOVER OUR APPROACH',
+      approachIntro:'We are not chasing a single fast lap. We work to give every driver a clear, competitive and reliable foundation for every circuit.',approachCopy:'A good setup should help a driver understand the car, use its strengths and stay in control throughout a session. Speed matters, but so do stability and repeatability.',
+      balanceTitle:'BALANCE',balanceCopy:'A stable and predictable platform that allows drivers to push with confidence.',controlTitle:'CONTROL',controlCopy:'Clear car responses to manage braking, traction and changes of direction.',consistencyTitle:'CONSISTENCY',consistencyCopy:'Repeatable behavior that helps drivers maintain pace lap after lap.',
+      toolCopy:'We developed an internal tool where our drivers can consult their configurations in an organized way. Information is structured by simulator, circuit, car, conditions and access level.',toolPointOne:'ORGANIZED',toolPointOneCopy:'Find configurations through a clear and easy-to-use structure.',toolPointTwo:'UP TO DATE',toolPointTwoCopy:'Consult the versions HRL has published for its drivers.',toolPointThree:'PERSONAL ACCESS',toolPointThreeCopy:'Access depends on each driver account and assigned permissions.',toolPointFour:'TEAM RESOURCE',toolPointFourCopy:'An internal working tool built around HRL needs.',
+      accessIntro:'The setup library is not public. Each driver signs in to view only the configurations enabled for their level.',accessCopy:'Access is linked to each driver profile within HRL. This keeps the library organized and aligned with the team competitive structure.',academiaAccess:'Access to Academia setups.',apexAccess:'Access to Academia and Apex setups.',redlineAccess:'Access to Academia, Apex and Redline setups.',
+      stepOneTitle:'Sign in with Discord',stepOneCopy:'Use the account linked to your HRL driver profile.',stepTwoTitle:'Open your dashboard',stepTwoCopy:'Enter the private setup consultation area.',stepThreeTitle:'Find your configuration',stepThreeCopy:'Browse the options available for your level.',finalCopy:'HRL driver: open your dashboard to consult the configurations available to you.',finalCta:'GO TO SETUP DASHBOARD'
+    }
+  };
+  const applyLanguage=language=>{
+    const selected=translations[language]?language:'es';
+    document.documentElement.lang=selected;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const value=translations[selected][el.dataset.i18n];if(value!==undefined)el.textContent=value});
+    langButton.textContent=selected==='en'?'EN / ES':'ES / EN';
+    langButton.setAttribute('aria-label',selected==='en'?'Change language to Spanish':'Cambiar idioma a inglés');
+    langButton.setAttribute('aria-pressed',selected==='es'?'true':'false');
+    try{localStorage.setItem('hrl-language',selected)}catch(_){}
+  };
+  let initial='es';try{initial=localStorage.getItem('hrl-language')||'es'}catch(_){}
+  applyLanguage(initial);
+  langButton?.addEventListener('click',()=>applyLanguage(document.documentElement.lang==='en'?'es':'en'));
 })();
-</script><script src="assets/auth-nav.js"></script>
-</body></html>
+</script>
+<script src="assets/auth-nav.js"></script>
+</body>
+</html>
