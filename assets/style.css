@@ -479,3 +479,44 @@ body:not(.inner) .discipline-track i{background:#8e62c7}
 .identity-photo { min-height: 520px; background-position: center 34%; }
 @media(max-width:900px){ .identity-photo { min-height: 460px; background-position: center 32%; } }
 @media(max-width:600px){ .identity-photo { min-height: 390px; background-position: center 30%; } }
+
+/* HRL INDEX — visual refinement pass (scoped to the homepage only) */
+body:not(.inner) .section{position:relative;isolation:isolate}
+body:not(.inner) .section:not(.alt){background-color:#f0eef2;color:#17131d}
+body:not(.inner) .section:not(.alt) .section-head p,
+body:not(.inner) .section:not(.alt) .identity-copy p{color:#625c68}
+body:not(.inner) .section:not(.alt) .kicker{color:#76509b}
+body:not(.inner) .section:not(.alt) .text-link{color:#704b94}
+body:not(.inner) .section.alt{background-color:#100e14;background-image:radial-gradient(ellipse at 12% 8%,#74469b20,transparent 36%),repeating-linear-gradient(135deg,#ffffff06 0 1px,transparent 1px 14px)}
+body:not(.inner) .section:not(.alt)::before,
+body:not(.inner) .section.alt::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.35;background:linear-gradient(115deg,transparent 0 48%,#8d62c70b 48.1% 48.25%,transparent 48.4% 100%)}
+body:not(.inner) .section-head{margin-bottom:42px}
+body:not(.inner) .section-head h2{letter-spacing:-1px}
+body:not(.inner) .identity-grid{gap:clamp(34px,5vw,76px)}
+body:not(.inner) .identity-photo{position:relative;min-height:480px;border:0;box-shadow:16px 16px 0 #d8d1df;background-position:center 34%;}
+body:not(.inner) .identity-photo::after{content:"HRL / BUILT TO COMPETE";position:absolute;left:0;bottom:0;padding:13px 18px;background:#0b0a0f;color:#e9d9f8;border-left:3px solid #9465c2;font-size:9px;font-weight:900;letter-spacing:2px}
+body:not(.inner) .event-card{background:#17141c;border-color:#39313f;box-shadow:0 14px 35px #0002}
+body:not(.inner) .event-card:hover{border-color:#9465c2;box-shadow:0 20px 44px #0005;transform:translateY(-6px)}
+body:not(.inner) .card-image{height:210px}
+body:not(.inner) .card-body{padding:24px}
+body:not(.inner) .driver-card{display:block;overflow:hidden;background:#fff;border:1px solid #d8d2dc;box-shadow:0 10px 28px #21152b12;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+body:not(.inner) .driver-card:hover{transform:translateY(-7px);border-color:#9870b8;box-shadow:0 20px 38px #21152b24}
+body:not(.inner) .driver-photo{position:relative;height:250px;background-size:cover;background-position:center;overflow:hidden}
+body:not(.inner) .driver-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08070dc9 0%,transparent 66%)}
+body:not(.inner) .driver-photo span,body:not(.inner) .driver-photo small{position:relative;z-index:1}
+body:not(.inner) .driver-photo span{font-size:82px;color:#ffffff55}
+body:not(.inner) .driver-info{padding:20px 22px 22px}
+body:not(.inner) .driver-info h3{color:#17131d;font-size:30px}
+body:not(.inner) .driver-info p{color:#756d7b}
+body:not(.inner) .feature-row{gap:18px}
+body:not(.inner) .feature-panel{min-height:300px;padding:clamp(26px,3.2vw,42px);display:flex;flex-direction:column;align-items:flex-start}
+body:not(.inner) .feature-panel .lead{flex:1;color:#c2bacb;line-height:1.8}
+body:not(.inner) .feature-panel .btn{margin-top:20px}
+body:not(.inner) .site-footer{background:#09080c;background-image:linear-gradient(135deg,#ffffff05 25%,transparent 25%,transparent 50%,#ffffff05 50%,#ffffff05 75%,transparent 75%);background-size:18px 18px}
+body:not(.inner) .footer-links a{transition:color .2s ease}
+body:not(.inner) .footer-links a:hover{color:#c5a1e8}
+body:not(.inner) .text-link{transition:color .2s ease}
+body:not(.inner) .text-link:hover{color:#b58be0}
+@media(max-width:900px){body:not(.inner) .identity-photo{min-height:400px;box-shadow:10px 10px 0 #d8d1df}}
+@media(max-width:600px){body:not(.inner) .identity-photo{min-height:340px;box-shadow:7px 7px 0 #d8d1df}body:not(.inner) .driver-photo{height:230px}body:not(.inner) .card-image{height:190px}body:not(.inner) .feature-panel{min-height:260px}}
+@media(prefers-reduced-motion:reduce){body:not(.inner) .driver-card,body:not(.inner) .event-card{transition:none}}
