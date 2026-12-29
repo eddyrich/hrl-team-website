@@ -8,7 +8,7 @@
 <header class="site-header"><div class="wrap nav">
   <a class="brand" href="index.html"><img src="assets/hrl-logo.webp" alt="HRL logo"><span><strong>HRL TEAM</strong><small>BUILT TO COMPETE.</small></span></a>
   <div class="admin-header-label"><span class="admin-live-dot"></span> DRIVER DASHBOARD</div>
-  <div class="navright"><a class="logout-link" id="admin-center-link" href="admin.html" hidden>CONTROL CENTER</a><a class="logout-link" href="#" id="logout">LOG OUT</a></div>
+  <div class="navright"><a class="logout-link" id="admin-center-link" href="admin.html" hidden>CONTROL CENTER</a><a class="logout-link" id="header-user-link" href="my-profile.html" hidden></a><a class="logout-link" href="#" id="logout">LOG OUT</a></div>
 </div></header>
 <main class="admin-wrap">
   <aside class="admin-sidebar">
@@ -99,6 +99,10 @@
         document.getElementById('admin-center-link').hidden=false;
         document.getElementById('admin-tools-heading').hidden=false;
         document.getElementById('admin-sidebar-link').hidden=false;
+      } else {
+        const userLink=document.getElementById('header-user-link');
+        userLink.textContent=user.username||user.driver_name||'MI PERFIL';
+        userLink.hidden=false;
       }
       state.hidden=true;content.hidden=false;
     })
