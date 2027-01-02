@@ -265,7 +265,14 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 .hrl-results-foot{padding:15px 25px;background:#e9e7eb;color:#625d68;font-size:10px;line-height:1.6}
 @media(max-width:650px){.hrl-results-section{padding:55px 0}.hrl-results-banner{min-height:150px;padding:25px 20px}.hrl-results-list-head{align-items:flex-start;flex-direction:column;padding:22px 18px}.hrl-results-filter{width:100%;justify-content:space-between}.hrl-results-filter select{flex:1}.hrl-result-row{padding:0 14px;align-items:flex-start;flex-direction:column;gap:2px}.hrl-result-name{grid-template-columns:42px minmax(0,1fr)}.hrl-result-stats{width:100%;padding:0 0 14px 56px;gap:14px;flex-wrap:wrap}.hrl-results-foot{padding:13px 17px}}
 
-</style></head>
+</style>
+<style>
+/* HRL public driver lineup */
+.lineup-section{padding:82px 0 92px}.lineup-heading{display:flex;justify-content:space-between;align-items:end;gap:24px}.lineup-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}.lineup-filter{border:1px solid #ffffff28;background:#ffffff06;color:#aaa2b2;padding:10px 14px;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}.lineup-filter:hover,.lineup-filter.active{background:#7650a2;border-color:#a77bdc;color:#fff}.lineup-layout{display:grid;grid-template-columns:minmax(230px,.62fr) minmax(0,1.38fr);gap:20px;align-items:stretch}.lineup-list-wrap{max-height:510px;overflow:auto;border:1px solid #ffffff14;background:#111015}.lineup-list{display:flex;flex-direction:column}.lineup-driver{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:16px 18px;border:0;border-bottom:1px solid #ffffff12;background:transparent;color:#f5f2f7;cursor:pointer}.lineup-driver:hover,.lineup-driver.active{background:#7650a226}.lineup-driver.active{box-shadow:inset 3px 0 #a77bdc}.lineup-driver strong{display:block;font-size:12px;letter-spacing:.3px}.lineup-driver small{display:block;margin-top:5px;color:#9e95a8;font-size:9px;letter-spacing:1px;text-transform:uppercase}.lineup-driver i{font-style:normal;color:#a77bdc;font-size:18px}.lineup-profile{min-height:420px;display:grid;grid-template-columns:minmax(180px,.9fr) minmax(220px,1.1fr);position:relative;overflow:hidden;border:1px solid #ffffff24;background:radial-gradient(ellipse at 20% 70%,#7650a244,transparent 45%),linear-gradient(135deg,#1a171e,#0d0c10)}.lineup-profile:before{content:'';position:absolute;inset:15px;border:1px solid #ffffff14;pointer-events:none}.lineup-profile-art{position:relative;display:flex;align-items:end;justify-content:center;min-height:420px;overflow:hidden}.lineup-profile-art:before{content:'';position:absolute;width:75%;height:65%;bottom:10%;background:#7650a2;clip-path:polygon(0 30%,100% 0,75% 100%,10% 90%);opacity:.55}.lineup-profile-art img{position:relative;z-index:1;width:100%;height:100%;max-height:460px;object-fit:contain;object-position:center bottom}.lineup-initials{position:relative;z-index:1;font:900 clamp(90px,14vw,190px)/.8 'Barlow Condensed',Impact,sans-serif;color:#ffffffd9;letter-spacing:-.07em;margin-bottom:55px}.lineup-profile-copy{position:relative;z-index:2;align-self:center;padding:44px 42px 44px 12px}.lineup-profile-kicker{color:#c5a4e7;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.lineup-profile-copy h3{font:900 clamp(42px,5vw,68px)/.88 'Barlow Condensed',Impact,sans-serif;margin:12px 0;color:#fff;text-transform:uppercase}.lineup-profile-meta{font-size:10px;color:#b9afc4;letter-spacing:1.3px;text-transform:uppercase}.lineup-profile-copy p{max-width:460px;margin:26px 0 20px;color:#d0c9d7;font-size:13px;line-height:1.8}.lineup-number{font-size:11px;color:#a77bdc;letter-spacing:2px;font-weight:800}.lineup-loading,.lineup-empty{padding:22px;color:#aaa3b1;font-size:12px;line-height:1.7}.lineup-footnote{margin:18px 0 0;color:#8e8796;font-size:10px;letter-spacing:.3px}.lineup-error{color:#e4b5c0}
+@media(max-width:760px){.lineup-heading{display:block}.lineup-layout{grid-template-columns:1fr}.lineup-list-wrap{max-height:260px}.lineup-profile{grid-template-columns: minmax(110px,.75fr) minmax(0,1.25fr);min-height:330px}.lineup-profile-art{min-height:330px}.lineup-profile-copy{padding:28px 20px 28px 4px}.lineup-profile-copy p{margin:16px 0}.lineup-profile-copy h3{font-size:42px}}
+@media(max-width:480px){.lineup-profile{grid-template-columns:1fr}.lineup-profile-art{min-height:220px;max-height:240px}.lineup-profile-art img{max-height:240px}.lineup-initials{font-size:100px;margin-bottom:35px}.lineup-profile-copy{padding:20px 25px 30px}}
+</style>
+</head>
 <body class="inner team-page members-page setups-page">
 <header class="site-header">
 <div class="wrap header-inner">
@@ -331,28 +338,38 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 <p class="lead" data-i18n="heroLead">A structure designed to develop drivers, strengthen performance and compete at every level.</p>
 <div class="hero-index" data-i18n="heroIndex">ONE ORGANIZATION · THREE COMPETITIVE LEVELS</div>
 </div>
-</section><section class="team-section light">
-<div class="wrap">
-<div class="section-head"><div><div class="kicker">01 / TEAM STRUCTURE</div><h2>THREE LEVELS.<br/>ONE DIRECTION.</h2><p data-i18n="structureIntro">Each level has a clear purpose within the competitive and development structure of HRL.</p></div></div>
-<div class="level-grid">
-<article class="level-card" data-number="01"><div class="meta" data-i18n="academiaMeta">01 / DRIVER DEVELOPMENT</div><h3>ACADEMIA</h3><p data-i18n="academiaCopy">The development foundation of HRL. Focused on learning, consistency, racecraft and building the habits required to progress.</p><span class="level" data-i18n="academiaTag">DEVELOPMENT</span></article>
-<article class="level-card" data-number="02"><div class="meta" data-i18n="apexMeta">02 / COMPETITIVE PROGRESSION</div><h3>APEX</h3><p data-i18n="apexCopy">The intermediate competitive level. Drivers work on pace, race execution and consistency while preparing for the highest level.</p><span class="level" data-i18n="apexTag">PROGRESSION</span></article>
-<article class="level-card" data-number="03"><div class="meta" data-i18n="redlineMeta">03 / ELITE PERFORMANCE</div><h3>REDLINE</h3><p data-i18n="redlineCopy">The highest competitive level within HRL, bringing together drivers focused on performance, precision and representing the team at the top.</p><span class="level" data-i18n="redlineTag">ELITE</span></article>
-</div>
-</div>
-</section><section class="team-section dark">
-<div class="wrap work-layout">
-<div aria-hidden="true" class="work-number">04</div>
-<div class="work-copy"><div class="kicker">04 / HOW WE WORK</div><h2>A SHARED<br/>STANDARD.</h2><p class="lead" data-i18n="workCopy">The structure connects driver development with competitive participation. Progress is built through preparation, feedback, commitment and performance.</p>
-<div class="principles"><div class="principle"><b data-i18n="principleOne">PREPARATION</b><span data-i18n="principleOneCopy">Arrive ready to learn, train and compete.</span></div><div class="principle"><b data-i18n="principleTwo">FEEDBACK</b><span data-i18n="principleTwoCopy">Use review and communication to improve.</span></div><div class="principle"><b data-i18n="principleThree">COMMITMENT</b><span data-i18n="principleThreeCopy">Build consistency through focused effort.</span></div></div>
-</div>
-</div>
-</section><section class="page-hero"><div class="wrap"><div class="eyebrow">HRL TEAM / DRIVER DIRECTORY</div><h1 class="page-title">OUR<br/>DRIVERS.</h1><p class="lead">Conoce a los pilotos que forman parte de HRL TEAM y descubre cómo se organiza nuestra alineación competitiva.</p><div class="hero-index" style="display:flex;align-items:center;gap:13px;margin-top:34px;color:#b9afc4;font-size:10px;font-weight:800;letter-spacing:2px">THREE LEVELS · ONE TEAM</div></div></section><section class="members-section"><div class="wrap"><div class="section-head"><div><div class="kicker">01 / DRIVER LINEUP</div><h2>THE PEOPLE<br/>BEHIND HRL.</h2><p>La alineación de HRL se organiza en tres niveles de desarrollo y competencia. Cada grupo representa una etapa dentro del camino deportivo del equipo.</p></div></div>
-<div class="member-levels"><article class="member-level" data-number="01"><div class="level-meta">01 / ELITE PERFORMANCE</div><h3>REDLINE</h3><p>Pilotos que representan el nivel más alto de competencia dentro de HRL, enfocados en rendimiento, precisión y resultados.</p><span class="level-tag">REDLINE DRIVERS</span></article>
-<article class="member-level" data-number="02"><div class="level-meta">02 / COMPETITIVE PROGRESSION</div><h3>APEX</h3><p>Una categoría competitiva intermedia orientada a consolidar ritmo, ejecución en carrera y consistencia.</p><span class="level-tag">APEX DRIVERS</span></article>
-<article class="member-level" data-number="03"><div class="level-meta">03 / DRIVER DEVELOPMENT</div><h3>ACADEMIA</h3><p>La base de desarrollo de HRL, enfocada en aprendizaje, técnica, disciplina y progresión de pilotos.</p><span class="level-tag">ACADEMIA DRIVERS</span></article></div>
-<p class="roster-note">Los nombres, fotografías y asignaciones oficiales de los pilotos se incorporarán en esta página cuando se confirme la información del roster. No se muestran integrantes ni categorías sin validar.</p>
-</div></section><section class="dark-band"><div class="wrap"><div class="kicker" style="color:#bd99e3">02 / ONE ORGANIZATION</div><h2>BUILT TO<br/>COMPETE.</h2><p>Más que una alineación, HRL es una estructura que impulsa el desarrollo individual y el trabajo colectivo dentro del sim racing.</p></div></section></section><section class="onepage-section" id="setup-center"><section class="page-hero">
+</section>
+<section class="team-section dark team-about-section">
+ <div class="wrap work-layout">
+  <div class="work-number" aria-hidden="true">HRL</div>
+  <div class="work-copy"><div class="kicker">01 / WHO WE ARE</div><h2>MORE THAN<br/>A TEAM.</h2>
+   <p class="lead">HRL TEAM es una organización de sim racing construida alrededor de la competición, el desarrollo de talento y el trabajo colectivo. Reunimos pilotos y personas apasionadas por el automovilismo virtual con una misma mentalidad: prepararnos, evolucionar y competir juntos.</p>
+   <div class="principles"><div class="principle"><b>IDENTIDAD</b><span>Una organización con visión y objetivos compartidos.</span></div><div class="principle"><b>RENDIMIENTO</b><span>Preparación, análisis y mejora constante.</span></div><div class="principle"><b>COMUNIDAD</b><span>El crecimiento individual fortalece al equipo.</span></div></div>
+  </div>
+ </div>
+</section>
+<section class="team-section light">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">02 / TEAM STRUCTURE</div><h2>THREE LEVELS.<br/>ONE DIRECTION.</h2><p>Una estructura diseñada para desarrollar pilotos, impulsar su progresión y competir al máximo nivel.</p></div></div>
+  <div class="level-grid">
+   <article class="level-card" data-number="01"><div class="meta">01 / DRIVER DEVELOPMENT</div><h3>ACADEMIA</h3><p>La base de desarrollo de HRL. Enfocada en aprendizaje, técnica, consistencia y fundamentos de carrera.</p><span class="level">DEVELOPMENT</span></article>
+   <article class="level-card" data-number="02"><div class="meta">02 / COMPETITIVE PROGRESSION</div><h3>APEX</h3><p>El nivel intermedio competitivo. Consolida ritmo, ejecución en carrera y consistencia para avanzar.</p><span class="level">PROGRESSION</span></article>
+   <article class="level-card" data-number="03"><div class="meta">03 / ELITE PERFORMANCE</div><h3>REDLINE</h3><p>El máximo nivel competitivo de HRL, enfocado en rendimiento, precisión y representación del equipo.</p><span class="level">ELITE</span></article>
+  </div>
+ </div>
+</section>
+<section class="team-section dark lineup-section" id="lineup">
+ <div class="wrap">
+  <div class="section-head lineup-heading"><div><div class="kicker">03 / DRIVER LINEUP</div><h2>THE PEOPLE<br/>BEHIND HRL.</h2><p>Conoce a los pilotos que representan a HRL TEAM. Selecciona un nombre para consultar su perfil.</p></div>
+   <div class="lineup-filters" role="group" aria-label="Filtrar pilotos"><button class="lineup-filter active" data-level="all" type="button">ALL</button><button class="lineup-filter" data-level="redline" type="button">REDLINE</button><button class="lineup-filter" data-level="apex" type="button">APEX</button><button class="lineup-filter" data-level="academia" type="button">ACADEMIA</button></div>
+  </div>
+  <div class="lineup-layout">
+   <div class="lineup-list-wrap"><div class="lineup-list" id="lineupList"><div class="lineup-loading">Cargando alineación HRL…</div></div></div>
+   <article class="lineup-profile" id="lineupProfile" aria-live="polite"><div class="lineup-profile-art"><div class="lineup-initials" id="lineupInitials">HRL</div><img id="lineupPhoto" alt="" hidden></div><div class="lineup-profile-copy"><div class="lineup-profile-kicker" id="lineupLevel">HRL DRIVER</div><h3 id="lineupName">HRL TEAM</h3><div class="lineup-profile-meta" id="lineupMeta">PILOT LINEUP</div><p id="lineupBio">La alineación oficial de HRL TEAM se carga directamente desde nuestra base de datos.</p><div class="lineup-number" id="lineupNumber"></div></div></article>
+  </div>
+  <p class="lineup-footnote" id="lineupStatus">Mostrando únicamente perfiles públicos de pilotos HRL activos.</p>
+ </div>
+</section></section><section class="onepage-section" id="setup-center"><section class="page-hero">
 <div class="wrap">
 <div class="eyebrow">HRL TEAM / PERFORMANCE ENGINEERING</div>
 <h1 class="page-title">BUILT FOR<br/>PERFORMANCE.</h1>
@@ -467,5 +484,22 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
  const bindFilter=(id)=>{const select=document.getElementById(id+'GameFilter');if(!select)return;const scope=document.getElementById(id);select.addEventListener('change',()=>scope.querySelectorAll('[data-game]').forEach(row=>row.hidden=select.value!=='all'&&row.dataset.game!==select.value));};
  ['competitions','results'].forEach(bindFilter);
 })();
-</script></body>
+</script>
+<script>
+(()=>{
+ const API='https://hrl-team-api.eduardoeddyyrich.workers.dev/public/pilots';
+ const list=document.getElementById('lineupList'); if(!list)return;
+ const photo=document.getElementById('lineupPhoto'), initials=document.getElementById('lineupInitials');
+ const nameEl=document.getElementById('lineupName'), levelEl=document.getElementById('lineupLevel'), metaEl=document.getElementById('lineupMeta'), bioEl=document.getElementById('lineupBio'), numberEl=document.getElementById('lineupNumber'), statusEl=document.getElementById('lineupStatus');
+ const filters=[...document.querySelectorAll('.lineup-filter')]; let pilots=[],selected=null,level='all';
+ const clean=(v)=>String(v||'').trim();
+ const levelName=(v)=>({redline:'REDLINE',apex:'APEX',academia:'ACADEMIA'}[clean(v).toLowerCase()]||'HRL DRIVER');
+ const initialsOf=(v)=>clean(v).split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'HRL';
+ function renderProfile(p){if(!p)return;selected=p;nameEl.textContent=clean(p.driver_name)||'HRL DRIVER';levelEl.textContent=levelName(p.pilot_level);metaEl.textContent=[clean(p.country),p.driver_number?'#'+clean(p.driver_number):''].filter(Boolean).join(' · ')||'HRL TEAM';bioEl.textContent=clean(p.biography)||'Piloto de HRL TEAM.';numberEl.textContent=p.driver_number?'CAR NUMBER / '+clean(p.driver_number):'';initials.textContent=initialsOf(p.driver_name);const url=clean(p.photo_url);if(url){photo.src=url;photo.alt='Fotografía de '+clean(p.driver_name);photo.hidden=false;initials.hidden=true;photo.onerror=()=>{photo.hidden=true;initials.hidden=false;};}else{photo.hidden=true;photo.removeAttribute('src');initials.hidden=false;}list.querySelectorAll('.lineup-driver').forEach(b=>b.classList.toggle('active',Number(b.dataset.id)===Number(p.driver_id)));}
+ function renderList(){const visible=pilots.filter(p=>level==='all'||clean(p.pilot_level).toLowerCase()===level);list.innerHTML='';if(!visible.length){list.innerHTML='<div class="lineup-empty">No hay pilotos públicos en esta categoría por el momento.</div>';if(level==='all'){nameEl.textContent='HRL TEAM';bioEl.textContent='La alineación pública aparecerá aquí cuando haya perfiles activos y publicados.';}return;}visible.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='lineup-driver';b.dataset.id=p.driver_id;b.innerHTML='<span><strong></strong><small></small></span><i>›</i>';b.querySelector('strong').textContent=clean(p.driver_name)||'HRL DRIVER';b.querySelector('small').textContent=levelName(p.pilot_level);b.addEventListener('click',()=>renderProfile(p));list.appendChild(b);});if(!visible.some(p=>Number(p.driver_id)===Number(selected?.driver_id)))renderProfile(visible[0]);else renderProfile(selected);}
+ filters.forEach(f=>f.addEventListener('click',()=>{level=f.dataset.level;filters.forEach(x=>x.classList.toggle('active',x===f));renderList();}));
+ fetch(API,{method:'GET',headers:{'Accept':'application/json'}}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(data=>{if(!data.success||!Array.isArray(data.pilots))throw new Error(data.error||'Respuesta inválida');pilots=data.pilots;statusEl.textContent=pilots.length+' perfiles públicos de pilotos HRL.';renderList();}).catch(err=>{list.innerHTML='<div class="lineup-empty lineup-error">No fue posible cargar la alineación. Intenta nuevamente más tarde.</div>';statusEl.textContent='La alineación requiere que el endpoint público del Worker esté desplegado.';console.error('HRL lineup:',err);});
+})();
+</script>
+</body>
 </html>
